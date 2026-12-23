@@ -1,0 +1,151 @@
+'use strict';
+
+const profile = 'https://www.instagram.com/coffeearchive.by.j/';
+
+/* PAYLAŞIMLAR. Ən yenisi yuxarıda.
+   Yeni rəy üçün bir blok əlavə et: birinci rəy böyük görünür, əvvəlkilər özü “Paylaşdıqlarım” bölməsinə düşür.
+   Rəy olmayan paylaşımda roaster, coffee, process, score və note yazılmır. */
+const posts = [
+  {
+    roaster: 'Baristica Coffee Roastery',
+    coffee: 'Ethiopia, Sidama Buncho',
+    process: 'Honey',
+    score: '8.6',
+    photo: './assets/baristica-sidama-buncho.webp',
+    url: '', // paylaşımın Instagram linki
+    az: {
+      headline: 'Uğrunda bir kilometr geri qayıtdığım qəhvə.',
+      note: 'Fincanımda ən çox qırmızı almanın şirin-turş dadını hiss etdim.',
+      alt: 'Əlimdə Baristica-nın Ethiopia, Sidama Buncho qəhvə paketi'
+    },
+    en: {
+      headline: 'The coffee I walked a kilometre back for.',
+      note: 'The sweet-tart taste of red apple stood out most in my cup.',
+      alt: 'Holding a bag of Ethiopia, Sidama Buncho from Baristica'
+    }
+  },
+  {
+    photo: './assets/post-xos-geldin.webp',
+    url: 'https://www.instagram.com/p/DhF6c9EngLk/',
+    az: { headline: 'Arxivə xoş gəldin.', alt: 'İlk paylaşımın üz qabığı: Coffee Archive loqosu' },
+    en: { headline: 'Welcome to the archive.', alt: 'Cover of the first post: the Coffee Archive logo' }
+  }
+];
+const showNext = true; // narıncı “Növbəti rəy” lövhəsi; gizlətmək üçün false
+
+const featured = posts.find(post => post.score);
+
+const content = {
+  az: {
+    headline: featured.az.headline, note: featured.az.note, reviewAlt: featured.az.alt, lang: 'az', nav: 'Əsas menyu', language: 'Dil seçimi',
+    top: 'Yuxarı qayıt', skip: 'Məzmuna keç', archive: 'Arxiv', about: 'Haqqında',
+    journal: 'Şəxsi qəhvə gündəliyi', place: 'Bakı, Azərbaycan',
+    bag: 'Bir paket.', cup: 'Bir fincan.', memory: 'Bir xatirə.',
+    lead: 'Daddığım qəhvələr, saxladığım paketlər və hər fincanın öz kiçik hekayəsi.',
+    explore: 'Instagram-da kəşf et', featured: 'Arxivdən', rating: 'Şəxsi balım',
+    ratingNote: 'Bu bal yalnız şəxsi dad təcrübəmə əsaslanır. Qəhvənin peşəkar keyfiyyət balı (Q‑score) deyil.',
+    federal: 'Federal Coffee Company qəhvəsinin ağ paketi',
+    hero: 'Matunda qəhvəsinin çiçək naxışlı paketi',
+    profile: 'Instagram profilinə keç', post: 'Rəyi Instagram-da oxu',
+    title: 'Arxiv haqqında.', hello: 'Salam, mən Seymur.',
+    story: 'Qəhvə bitəndə paketini saxlayıram. Bəzən dadını, bəzən onu haradan aldığımı, bəzən də həmin günü xatırlamaq üçün.',
+    end: 'Coffee Archive bu xatirələri və qəhvə ilə bağlı şəxsi təcrübələrimi paylaşdığım kiçik bir arxivdir.',
+    since: 'Bakı, 2026',
+    sharedTitle: 'Paylaşdıqlarım.', next: 'Növbəti rəy hazırlanır.',
+    capLeft: 'Yirgacheffe, Efiopiya', capCentre: 'Matunda, Keniya', capRight: 'Dhilgee Wete Konga, Efiopiya',
+    united: 'United Coffee Beans qəhvəsinin kraft paketi'
+  },
+  en: {
+    headline: featured.en.headline, note: featured.en.note, reviewAlt: featured.en.alt, lang: 'en-GB', nav: 'Main navigation', language: 'Language',
+    top: 'Back to top', skip: 'Skip to content', archive: 'Archive', about: 'About',
+    journal: 'Personal coffee journal', place: 'Baku, Azerbaijan',
+    bag: 'One bag.', cup: 'One cup.', memory: 'One memory.',
+    lead: "Coffees I've tasted, bags I've kept and the little story behind every cup.",
+    explore: 'Explore on Instagram', featured: 'From the archive', rating: 'My rating',
+    ratingNote: "This score is based solely on my own tasting experience. It is not the coffee's professional quality score (Q‑score).",
+    federal: 'White coffee bag from Federal Coffee Company',
+    hero: 'Floral design on the Matunda coffee bag',
+    profile: 'View Instagram profile', post: 'Read the review on Instagram',
+    title: 'About the archive.', hello: "Hi, I'm Seymur.",
+    story: 'When I finish a coffee, I keep the bag. Sometimes to remember the taste, sometimes where I bought it, and sometimes simply the day itself.',
+    end: 'Coffee Archive is a small personal archive where I share those memories and my experiences with coffee.',
+    since: 'Baku, 2026',
+    sharedTitle: 'Shared so far.', next: 'The next review is on its way.',
+    capLeft: 'Yirgacheffe, Ethiopia', capCentre: 'Matunda, Kenya', capRight: 'Dhilgee Wete Konga, Ethiopia',
+    united: 'Kraft coffee bag from United Coffee Beans'
+  }
+};
+
+const byId = id => document.getElementById(id);
+for (const key of ['roaster', 'coffee', 'process', 'score']) {
+  byId(key).textContent = featured[key];
+}
+byId('photo').src = featured.photo;
+byId('review').href = featured.url || profile;
+byId('review').dataset.text = featured.url ? 'post' : 'profile';
+const buttons = document.querySelectorAll('.languages button');
+const storageKey = 'coffee-archive.language';
+
+/* Böyük rəydən başqa bütün paylaşımları lövhə kimi düzür */
+function renderPosts(code) {
+  const make = (tag, className, text) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  };
+  const tiles = posts.filter(post => post !== featured).map(post => {
+    const item = make('li');
+    const link = make('a');
+    link.href = post.url || profile;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const cover = make('div', 'cover');
+    const img = make('img');
+    Object.assign(img, { loading: 'lazy', width: 720, height: 900, src: post.photo, alt: post[code].alt });
+    cover.append(img);
+    link.append(cover);
+    if (post.roaster) {
+      const roaster = make('span', 'label', post.roaster);
+      roaster.lang = 'en';
+      link.append(roaster);
+    }
+    link.append(make('span', 'tile-title out', post[code].headline));
+    if (post.score) link.append(make('span', 'tile-score', '★ ' + post.score));
+    item.append(link);
+    return item;
+  });
+  if (showNext) {
+    const item = make('li', 'next');
+    item.append(make('p', '', content[code].next));
+    tiles.unshift(item);
+  }
+  byId('posts').replaceChildren(...tiles);
+}
+
+function render(code) {
+  const copy = content[code];
+  document.documentElement.lang = copy.lang;
+  document.title = 'Coffee Archive by Javadli — ' + copy.journal;
+  document.querySelector('meta[name="description"]').content = copy.lead;
+  document.querySelectorAll('[data-text]').forEach(el => el.textContent = copy[el.dataset.text]);
+  document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', copy[el.dataset.label]));
+  document.querySelectorAll('[data-alt]').forEach(el => el.alt = copy[el.dataset.alt]);
+  renderPosts(code);
+  buttons.forEach(button => button.setAttribute('aria-pressed', button.lang === copy.lang));
+}
+
+let initial = 'az';
+try {
+  if (localStorage.getItem(storageKey) === 'en') initial = 'en';
+} catch { /* Storage may be unavailable inside an in-app browser. */ }
+render(initial);
+buttons.forEach(button => button.addEventListener('click', () => {
+  if (button.lang === document.documentElement.lang) return;
+  const code = button.lang.split('-')[0];
+  render(code);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    byId('main').animate?.([{opacity: .7}, {opacity: 1}], {duration: 300});
+  }
+  try { localStorage.setItem(storageKey, code); } catch { /* Session only. */ }
+}));
