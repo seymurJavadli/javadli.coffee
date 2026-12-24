@@ -88,16 +88,26 @@ article h2 {margin-block:.6em .35em}
 .rating .label {color:var(--muted);margin-left:.6rem}
 .rating-note {max-width:36em;margin-top:.7rem;color:var(--muted);font-size:.875rem;font-style:italic;line-height:1.5;text-wrap:pretty}
 .shared {border-top:var(--rule);padding:var(--space) 0}
-#posts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem;list-style:none;margin:2rem 0 0;padding:0}
+/* Karusel: mobildə barmaqla, desktopda siçanla və oxlarla sürüşür */
+.shared-head {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.arrows {display:flex;gap:.6rem;color:var(--ink)}
+.arrows button {border:var(--rule);transition:color .3s,opacity .3s}
+.arrows button:disabled {opacity:.3;cursor:default;color:inherit}
+#posts {display:flex;gap:1rem;list-style:none;margin:2rem calc(-1 * var(--edge)) 0;padding:0 var(--edge);scroll-padding-inline:var(--edge);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+#posts::-webkit-scrollbar {display:none}
+#posts li {flex:0 0 min(72vw,19rem);scroll-snap-align:start}
+#posts.dragging {scroll-snap-type:none;cursor:grabbing;user-select:none}
+#posts a:focus-visible {outline-offset:-2px}
 #posts a {display:grid;gap:.7rem;color:var(--ink)}
 #posts .cover,.next {aspect-ratio:4/5}
+#posts .next {align-self:flex-start}
 #posts .cover {border:var(--rule)}
 #posts img {height:100%;object-fit:cover}
 #posts a:hover img {transform:scale(1.024)}
 .tile-title {align-items:baseline;font:300 clamp(1.25rem,2vw,1.6rem)/1.15 var(--display);letter-spacing:-.02em}
 .tile-title::after {flex:none;font-size:.6em;color:var(--accent)}
 .tile-score {font:400 1.1rem/1 var(--display);color:var(--accent)}
-.next {display:flex;align-items:flex-end;padding:1.1rem;background:var(--accent);color:var(--paper)}
+.next {display:flex;align-items:flex-end;padding:1.1rem;border:var(--rule);color:var(--accent)}
 .next p {font:300 clamp(1.55rem,3vw,2.5rem)/1.08 var(--display);letter-spacing:-.03em;text-wrap:balance}
 #about p+p {margin-top:1em}
 #about>div:first-child {display:flex;flex-direction:column;align-items:start;gap:2rem}
@@ -118,15 +128,13 @@ footer .label,footer a:hover,footer .out::after {color:var(--light-accent)}
   .intro>p:not(.label) {width:85%}
   .spread {grid-template-columns:42% 50%;justify-content:space-between;gap:0}
   picture {width:min(62%,15rem)}
-  .shared {display:grid;grid-template-columns:42% 50%;justify-content:space-between}
-  #posts {margin:0;gap:2.5rem 1.5rem}
+  #posts {margin:2.75rem 0 0;padding:0;scroll-padding-inline:0;gap:1.5rem;cursor:grab}
+  #posts li {flex-basis:22rem}
   footer .wrap {display:flex;justify-content:space-between}
   article {padding-top:2.5rem}
   .section-label {margin-bottom:2.5rem}
 }
 @media(min-width:1000px) {
-  .shared {display:block}
-  #posts {grid-template-columns:repeat(4,minmax(0,1fr));margin-top:2.75rem}
   .intro .label {flex-direction:row;align-items:center;gap:1.1vw}
   .label i {display:block}
 }

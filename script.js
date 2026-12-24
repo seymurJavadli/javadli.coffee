@@ -56,7 +56,7 @@ const posts = [
     en: { headline: 'Welcome to the archive.', alt: 'Cover of the first post: the Coffee Archive logo' }
   }
 ];
-const showNext = true; // narıncı “Növbəti rəy” lövhəsi; gizlətmək üçün false
+const showNext = true; // sondakı “Növbəti rəy” lövhəsi; gizlətmək üçün false
 
 const featured = posts.find(post => post.featured) || posts.find(post => post.score);
 
@@ -76,7 +76,7 @@ const content = {
     story: 'Qəhvə bitəndə paketini saxlayıram. Bəzən dadını, bəzən onu haradan aldığımı, bəzən də həmin günü xatırlamaq üçün.',
     end: 'Coffee Archive bu xatirələri və qəhvə ilə bağlı şəxsi təcrübələrimi paylaşdığım kiçik bir arxivdir.',
     since: 'Bakı, 2026',
-    sharedTitle: 'Paylaşdıqlarım.', next: 'Növbəti rəy hazırlanır.',
+    sharedTitle: 'Paylaşdıqlarım.', next: 'Növbəti rəy hazırlanır...', prevPost: 'Əvvəlki paylaşım', nextPost: 'Növbəti paylaşım',
     capLeft: 'Yirgacheffe, Efiopiya', capCentre: 'Matunda, Keniya', capRight: 'Dhilgee Wete Konga, Efiopiya',
     united: 'United Coffee Beans qəhvəsinin kraft paketi'
   },
@@ -95,7 +95,7 @@ const content = {
     story: 'When I finish a coffee, I keep the bag. Sometimes to remember the taste, sometimes where I bought it, and sometimes simply the day itself.',
     end: 'Coffee Archive is a small personal archive where I share those memories and my experiences with coffee.',
     since: 'Baku, 2026',
-    sharedTitle: 'Shared so far.', next: 'The next review is on its way.',
+    sharedTitle: 'Shared so far.', next: 'The next review is on its way...', prevPost: 'Previous post', nextPost: 'Next post',
     capLeft: 'Yirgacheffe, Ethiopia', capCentre: 'Matunda, Kenya', capRight: 'Dhilgee Wete Konga, Ethiopia',
     united: 'Kraft coffee bag from United Coffee Beans'
   }
@@ -139,7 +139,7 @@ function renderPosts(code) {
   if (showNext) {
     const item = make('li', 'next');
     item.append(make('p', '', content[code].next));
-    tiles.unshift(item);
+    tiles.push(item);
   }
   byId('posts').replaceChildren(...tiles);
 }
@@ -170,3 +170,48 @@ buttons.forEach(button => button.addEventListener('click', () => {
   }
   try { localStorage.setItem(storageKey, code); } catch { /* Session only. */ }
 }));
+
+/* Paylaşımlar karuseli: oxlar və siçanla çəkmək (barmaqla sürüşdürməni brauzer özü edir) */
+const track = byId('posts');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+const slide = way => track.scrollBy({ left: way * step(), behavior: calm.matches ? 'auto' : 'smooth' });
+const updateArrows = () => {
+  byId('prev').disabled = track.scrollLeft < 4;
+  byId('next').disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+};
+byId('prev').addEventListener('click', () => slide(-1));
+byId('next').addEventListener('click', () => slide(1));
+track.addEventListener('scroll', updateArrows, { passive: true });
+addEventListener('resize', updateArrows);
+updateArrows();
+
+let drag = null;
+let dragged = false;
+track.addEventListener('dragstart', event => event.preventDefault());
+track.addEventListener('pointerdown', event => {
+  dragged = false;
+  if (event.pointerType === 'mouse' && event.button === 0) drag = { x: event.clientX, left: track.scrollLeft };
+});
+addEventListener('pointermove', event => {
+  if (!drag) return;
+  const moved = event.clientX - drag.x;
+  if (!dragged && Math.abs(moved) < 6) return;
+  dragged = true;
+  track.classList.add('dragging');
+  track.scrollLeft = drag.left - moved;
+});
+const drop = event => {
+  if (!drag) return;
+  const moved = event.clientX - drag.x;
+  const cards = moved / step();
+  const target = Math.round(drag.left / step()) - (Math.abs(cards) < .12 ? 0 : Math.sign(cards) * Math.max(1, Math.round(Math.abs(cards))));
+  drag = null;
+  if (!dragged) return;
+  track.scrollTo({ left: target * step(), behavior: calm.matches ? 'auto' : 'smooth' });
+  setTimeout(() => track.classList.remove('dragging'), 450);
+};
+addEventListener('pointerup', drop);
+addEventListener('pointercancel', drop);
+/* Çəkəndən sonra kart təsadüfən açılmasın */
+track.addEventListener('click', event => { if (dragged) event.preventDefault(); }, true);
