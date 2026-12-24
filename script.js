@@ -3,8 +3,8 @@
 const profile = 'https://www.instagram.com/coffeearchive.by.j/';
 
 /* PAYLAŞIMLAR. Ən yenisi yuxarıda.
-   Yeni rəy üçün bir blok əlavə et: ən yeni rəy “Arxivdən” bölməsində böyük görünür,
-   bütün paylaşımlar isə sırası ilə “Paylaşdıqlarım” bölməsində durur.
+   Yeni rəy üçün bir blok əlavə et, sırası ilə “Paylaşdıqlarım” bölməsində durur.
+   “Arxivdən” bölməsində featured: true yazılan rəy böyük görünür. Heç birində yoxdursa, ən yeni rəy görünür.
    size: photo faylının eni və hündürlüyü. cover: Instagram postunun ilk slaydı (4:5), lövhədə görünür.
    Rəy olmayan paylaşımda roaster, coffee, process, score və note yazılmır. */
 const posts = [
@@ -29,6 +29,7 @@ const posts = [
     }
   },
   {
+    featured: true,
     roaster: 'Baristica Coffee Roastery',
     coffee: 'Ethiopia, Sidama Buncho',
     process: 'Honey',
@@ -57,7 +58,7 @@ const posts = [
 ];
 const showNext = true; // narıncı “Növbəti rəy” lövhəsi; gizlətmək üçün false
 
-const featured = posts.find(post => post.score);
+const featured = posts.find(post => post.featured) || posts.find(post => post.score);
 
 const content = {
   az: {
