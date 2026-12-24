@@ -5,7 +5,7 @@ const profile = 'https://www.instagram.com/coffeearchive.by.j/';
 /* PAYLAŞIMLAR. Ən yenisi yuxarıda.
    Yeni rəy üçün bir blok əlavə et: ən yeni rəy “Arxivdən” bölməsində böyük görünür,
    bütün paylaşımlar isə sırası ilə “Paylaşdıqlarım” bölməsində durur.
-   size: photo faylının eni və hündürlüyü. cover: lövhə üçün ayrıca 4:5 şəkil (istəyə görə).
+   size: photo faylının eni və hündürlüyü. cover: Instagram postunun ilk slaydı (4:5), lövhədə görünür.
    Rəy olmayan paylaşımda roaster, coffee, process, score və note yazılmır. */
 const posts = [
   {
@@ -15,7 +15,7 @@ const posts = [
     score: '7.1',
     photo: './assets/mame-kamundu-aa.webp',
     size: [1098, 868],
-    cover: './assets/mame-kamundu-aa-qutu.webp',
+    cover: './assets/post-mame.webp',
     url: 'https://www.instagram.com/p/DhVW5QdnorP/',
     az: {
       headline: 'MAME-nin məyus edən son qəhvəsi.',
@@ -35,6 +35,7 @@ const posts = [
     score: '8.6',
     photo: './assets/baristica-sidama-buncho.webp',
     size: [792, 721],
+    cover: './assets/post-baristica.webp',
     url: 'https://www.instagram.com/p/DhOEQPvnghO/',
     az: {
       headline: 'Uğrunda bir kilometr geri qayıtdığım qəhvə.',
@@ -129,11 +130,6 @@ function renderPosts(code) {
     Object.assign(img, { loading: 'lazy', width: 720, height: 900, src: post.cover || post.photo, alt: post[code].alt });
     cover.append(img);
     link.append(cover);
-    if (post.roaster) {
-      const roaster = make('span', 'label', post.roaster);
-      roaster.lang = 'en';
-      link.append(roaster);
-    }
     link.append(make('span', 'tile-title out', post[code].headline));
     if (post.score) link.append(make('span', 'tile-score', '★ ' + post.score));
     item.append(link);
