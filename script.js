@@ -3,16 +3,39 @@
 const profile = 'https://www.instagram.com/coffeearchive.by.j/';
 
 /* PAYLAŞIMLAR. Ən yenisi yuxarıda.
-   Yeni rəy üçün bir blok əlavə et: birinci rəy böyük görünür, əvvəlkilər özü “Paylaşdıqlarım” bölməsinə düşür.
+   Yeni rəy üçün bir blok əlavə et: ən yeni rəy “Arxivdən” bölməsində böyük görünür,
+   bütün paylaşımlar isə sırası ilə “Paylaşdıqlarım” bölməsində durur.
+   size: photo faylının eni və hündürlüyü. cover: lövhə üçün ayrıca 4:5 şəkil (istəyə görə).
    Rəy olmayan paylaşımda roaster, coffee, process, score və note yazılmır. */
 const posts = [
+  {
+    roaster: 'MAME Coffee',
+    coffee: 'Kenya, Kamundu AA',
+    process: 'Washed',
+    score: '7.1',
+    photo: './assets/mame-kamundu-aa.webp',
+    size: [1098, 868],
+    cover: './assets/mame-kamundu-aa-qutu.webp',
+    url: 'https://www.instagram.com/p/DhVW5QdnorP/',
+    az: {
+      headline: 'MAME-nin məyus edən son qəhvəsi.',
+      note: 'Keniya qəhvəsindən turş və parlaq dad gözləyirdim. Fincanda isə ikisi də çox az idi: qəhvə təxminən bir ay əvvəl qovrulmuşdu.',
+      alt: 'Əlimdə MAME Coffee-nin Kamundu AA qəhvə qutusu, ön və arxa tərəfi'
+    },
+    en: {
+      headline: 'MAME’s last coffee, and a letdown.',
+      note: 'From a Kenyan I expect acidity and brightness. In the cup there was very little of either: it had been roasted about a month earlier.',
+      alt: 'Holding a tin of Kamundu AA from MAME Coffee, front and back'
+    }
+  },
   {
     roaster: 'Baristica Coffee Roastery',
     coffee: 'Ethiopia, Sidama Buncho',
     process: 'Honey',
     score: '8.6',
     photo: './assets/baristica-sidama-buncho.webp',
-    url: '', // paylaşımın Instagram linki
+    size: [792, 721],
+    url: 'https://www.instagram.com/p/DhOEQPvnghO/',
     az: {
       headline: 'Uğrunda bir kilometr geri qayıtdığım qəhvə.',
       note: 'Fincanımda ən çox qırmızı almanın şirin-turş dadını hiss etdim.',
@@ -80,13 +103,14 @@ const byId = id => document.getElementById(id);
 for (const key of ['roaster', 'coffee', 'process', 'score']) {
   byId(key).textContent = featured[key];
 }
+[byId('photo').width, byId('photo').height] = featured.size;
 byId('photo').src = featured.photo;
 byId('review').href = featured.url || profile;
 byId('review').dataset.text = featured.url ? 'post' : 'profile';
 const buttons = document.querySelectorAll('.languages button');
 const storageKey = 'coffee-archive.language';
 
-/* Böyük rəydən başqa bütün paylaşımları lövhə kimi düzür */
+/* Bütün paylaşımları lövhə kimi düzür */
 function renderPosts(code) {
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -94,7 +118,7 @@ function renderPosts(code) {
     if (text) el.textContent = text;
     return el;
   };
-  const tiles = posts.filter(post => post !== featured).map(post => {
+  const tiles = posts.map(post => {
     const item = make('li');
     const link = make('a');
     link.href = post.url || profile;
@@ -102,7 +126,7 @@ function renderPosts(code) {
     link.rel = 'noopener noreferrer';
     const cover = make('div', 'cover');
     const img = make('img');
-    Object.assign(img, { loading: 'lazy', width: 720, height: 900, src: post.photo, alt: post[code].alt });
+    Object.assign(img, { loading: 'lazy', width: 720, height: 900, src: post.cover || post.photo, alt: post[code].alt });
     cover.append(img);
     link.append(cover);
     if (post.roaster) {

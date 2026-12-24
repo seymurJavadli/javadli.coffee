@@ -89,7 +89,7 @@ article h2 {margin-block:.6em .35em}
 .rating-note {max-width:36em;margin-top:.7rem;color:var(--muted);font-size:.875rem;font-style:italic;line-height:1.5;text-wrap:pretty}
 .shared {border-top:var(--rule);padding:var(--space) 0}
 #posts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem;list-style:none;margin:2rem 0 0;padding:0}
-#posts a {display:grid;gap:.6rem;color:var(--ink)}
+#posts a {display:grid;gap:.7rem;color:var(--ink)}
 #posts .cover,.next {aspect-ratio:4/5}
 #posts .cover {border:var(--rule)}
 #posts img {height:100%;object-fit:cover}
@@ -125,6 +125,8 @@ footer .label,footer a:hover,footer .out::after {color:var(--light-accent)}
   .section-label {margin-bottom:2.5rem}
 }
 @media(min-width:1000px) {
+  .shared {display:block}
+  #posts {grid-template-columns:repeat(4,minmax(0,1fr));margin-top:2.75rem}
   .intro .label {flex-direction:row;align-items:center;gap:1.1vw}
   .label i {display:block}
 }
