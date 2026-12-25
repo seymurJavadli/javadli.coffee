@@ -1,0 +1,33 @@
+name: Stories
+
+# Publishes approved Stories from stories/queue.json at their scheduled time.
+# Runs often on purpose: GitHub can delay or drop a scheduled run, and the next
+# run picks up whatever is still due.
+on:
+  schedule:
+    - cron: '7,37 4-19 * * *' # 08:07-23:37 Baku
+  workflow_dispatch: # manual run only checks the token, it never publishes
+
+permissions:
+  contents: write # state is saved on the stories-state branch
+
+concurrency:
+  group: stories
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: stories-state
+          path: .state
+      - run: python3 .github/stories/publish.py "$MODE"
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'publish' || 'check' }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
