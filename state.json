@@ -1,1 +1,9 @@
-{}
+{
+ "items": {
+  "test-qapaq-1": {
+   "tries": 1,
+   "status": "claimed",
+   "claimed": "2026-12-25T13:16:02+00:00"
+  }
+ }
+}
