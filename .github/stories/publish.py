@@ -94,14 +94,19 @@ def image_url(name):
 
 
 def pick(queue, items, now):
-    due = []
+    """Next due Story. Stories with the same "at" are a series, posted in queue order.
+    If one of them keeps failing, the rest of that series is held back."""
+    due, held = [], set()
     for s in queue:
         at = datetime.fromisoformat(s['at']).replace(tzinfo=BAKU)
         rec = items.get(s['id'], {})
-        if s.get('approved') is not True or not timedelta(0) <= now - at < MAX_AGE:
+        if s.get('approved') is not True or at in held or not timedelta(0) <= now - at < MAX_AGE:
             continue
-        if rec.get('status', 'retry') == 'retry' and rec.get('tries', 0) < MAX_TRIES:
-            due.append((at, s))
+        if rec.get('status', 'retry') == 'retry':
+            if rec.get('tries', 0) >= MAX_TRIES:
+                held.add(at)
+            else:
+                due.append((at, s))
     return min(due, key=lambda x: x[0])[1] if due else None
 
 
@@ -154,11 +159,15 @@ def main():
         return
     now = datetime.now(timezone.utc)
     state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
-    story = pick(json.loads(QUEUE.read_text(encoding='utf-8')), state.get('items', {}), now)
-    if story:
-        publish(story, token, state, now)
-    else:
+    queue = json.loads(QUEUE.read_text(encoding='utf-8'))
+    story = pick(queue, state.get('items', {}), now)
+    if not story:
         print('Nothing due.')
+        return
+    slot = story['at']
+    while story and story['at'] == slot:  # one series per run
+        publish(story, token, state, now)
+        story = pick(queue, state['items'], now)
 
 
 if __name__ == '__main__':
