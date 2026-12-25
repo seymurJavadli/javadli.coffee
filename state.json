@@ -5,6 +5,11 @@
    "status": "published",
    "claimed": "2026-12-25T13:16:02+00:00",
    "media_id": "17960038881302241"
+  },
+  "qehve-nedir-1": {
+   "tries": 1,
+   "status": "claimed",
+   "claimed": "2026-12-25T14:17:11+00:00"
   }
  }
 }
