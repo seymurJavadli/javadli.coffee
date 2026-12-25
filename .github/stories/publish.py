@@ -170,7 +170,15 @@ def main():
                     f"{m['id']} {m.get('username')} {m.get('timestamp')} {m.get('permalink')}" for m in live))
             except ApiError as e:
                 print(f'::notice::Live list unavailable: {e}')
-            for q in waiting[:8]:
+            for name, rec in list(state.get('items', {}).items())[-4:]:
+                if rec.get('media_id'):
+                    try:
+                        m = call('GET', f"{VERSION}/{rec['media_id']}", token,
+                                 fields='id,username,timestamp,permalink,media_product_type')
+                        print(f'::notice::Posted {name}: {json.dumps(m)}')
+                    except ApiError as e:
+                        print(f'::notice::Posted {name}, not found now: {e}')
+            for q in waiting[:1]:
                 container(q, token)
                 print(f"::notice::Ready: {q['id']} at {q['at']}")
         except (ApiError, KeyError) as e:
