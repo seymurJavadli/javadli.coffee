@@ -14,8 +14,9 @@
   },
   "qehve-nedir-2": {
    "tries": 1,
-   "status": "claimed",
-   "claimed": "2026-12-25T14:17:11+00:00"
+   "status": "published",
+   "claimed": "2026-12-25T14:17:11+00:00",
+   "media_id": "18133986982872275"
   }
  }
 }
