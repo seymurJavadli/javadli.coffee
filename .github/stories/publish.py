@@ -110,22 +110,28 @@ def pick(queue, items, now):
     return min(due, key=lambda x: x[0])[1] if due else None
 
 
+def container(story, token):
+    """Upload a Story to Instagram without publishing it."""
+    user = account(token)
+    box = call('POST', f'{VERSION}/{user}/media', token,
+               media_type='STORIES', image_url=image_url(story['file']))['id']
+    for _ in range(24):
+        status = call('GET', f'{VERSION}/{box}', token, fields='status_code')['status_code']
+        if status != 'IN_PROGRESS':
+            break
+        time.sleep(POLL)
+    if status != 'FINISHED':
+        raise ApiError(f'container status {status}')
+    return user, box
+
+
 def publish(story, token, state, now):
     items = state.setdefault('items', {})
     rec = items.setdefault(story['id'], {'tries': 0})
     rec.update(status='claimed', tries=rec['tries'] + 1, claimed=now.isoformat(timespec='seconds'))
     save(state, f"Claim {story['id']}")
     try:
-        user = account(token)
-        box = call('POST', f'{VERSION}/{user}/media', token,
-                   media_type='STORIES', image_url=image_url(story['file']))['id']
-        for _ in range(24):
-            status = call('GET', f'{VERSION}/{box}', token, fields='status_code')['status_code']
-            if status != 'IN_PROGRESS':
-                break
-            time.sleep(POLL)
-        if status != 'FINISHED':
-            raise ApiError(f'container status {status}')
+        user, box = container(story, token)
     except (ApiError, KeyError) as e:
         rec.update(status='retry', error=str(e))  # nothing was posted, safe to retry
         save(state, f"Retry {story['id']}")
@@ -151,11 +157,18 @@ def main():
         print('IG_TOKEN secret is not set yet, nothing to do.')
         return
     if mode == 'check':
+        # Rehearsal: every waiting Story is uploaded, none is published.
+        state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
+        waiting = [q for q in json.loads(QUEUE.read_text(encoding='utf-8'))
+                   if q.get('approved') is True and q['id'] not in state.get('items', {})]
         try:
             account(token)
-        except ApiError as e:
+            for q in waiting[:8]:
+                container(q, token)
+                print(f"::notice::Ready: {q['id']} at {q['at']}")
+        except (ApiError, KeyError) as e:
             sys.exit(f'::error::{e}')
-        print(f'::notice::Connected: @{USERNAME}')
+        print(f'::notice::Connected: @{USERNAME}, {len(waiting)} waiting')
         return
     now = datetime.now(timezone.utc)
     state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
