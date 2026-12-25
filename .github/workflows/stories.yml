@@ -5,7 +5,7 @@ name: Stories
 # run picks up whatever is still due.
 on:
   schedule:
-    - cron: '11,26,41,56 4-19 * * *' # every 15 minutes, 08:11-23:56 Baku
+    - cron: '12,27,42,57 4-19 * * *' # every 15 minutes, 08:11-23:56 Baku
   workflow_dispatch:
     inputs:
       mode:
