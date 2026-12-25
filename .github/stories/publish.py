@@ -162,7 +162,14 @@ def main():
         waiting = [q for q in json.loads(QUEUE.read_text(encoding='utf-8'))
                    if q.get('approved') is True and q['id'] not in state.get('items', {})]
         try:
-            account(token)
+            user = account(token)
+            try:  # what is live on the account right now, information only
+                live = call('GET', f'{VERSION}/{user}/stories', token,
+                            fields='id,timestamp,permalink,username').get('data', [])
+                print(f'::notice::Live now: {len(live)} ' + ' | '.join(
+                    f"{m['id']} {m.get('username')} {m.get('timestamp')} {m.get('permalink')}" for m in live))
+            except ApiError as e:
+                print(f'::notice::Live list unavailable: {e}')
             for q in waiting[:8]:
                 container(q, token)
                 print(f"::notice::Ready: {q['id']} at {q['at']}")
