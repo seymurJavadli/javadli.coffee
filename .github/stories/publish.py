@@ -7,16 +7,17 @@ State: state.json on the stories-state branch (checked out in .state).
 A Story is marked "claimed" and pushed before it is published, so a crash can
 lose a Story but never post it twice.
 
-The Instagram token lasts 60 days. It is refreshed weekly and the new one is
-kept on the state branch, encrypted with the original IG_TOKEN secret.
+IG_TOKEN is a system-user token from Meta's Unified login setup. It has no
+expiry date, so nothing is refreshed here.
 """
 import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-API = os.environ.get('IG_API', 'https://graph.instagram.com')
+API = os.environ.get('IG_API', 'https://graph.facebook.com')
 VERSION = 'v25.0'
+USERNAME = 'coffeearchive.by.j'
 BASES = os.environ.get('IMAGE_BASES', 'https://javadli.coffee/stories '
         'https://raw.githubusercontent.com/seymurJavadli/javadli.coffee/main/stories').split()
 BAKU = ZoneInfo('Asia/Baku')
@@ -26,7 +27,6 @@ POLL = float(os.environ.get('POLL_SECONDS', '5'))
 QUEUE = Path('stories/queue.json')
 STATE_DIR = Path('.state')
 STATE = STATE_DIR / 'state.json'
-TOKEN_FILE = STATE_DIR / 'token.enc'
 
 
 class ApiError(Exception):
@@ -55,43 +55,13 @@ def call(method, path, token, **params):
         raise ApiError(f'{path.split("/")[-1]}: {type(e).__name__}') from None
 
 
-def openssl(args, data, secret):
-    r = subprocess.run(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '600000', '-a', '-A',
-                        '-pass', 'env:K', *args], input=data, capture_output=True,
-                       env={**os.environ, 'K': secret})
-    return r.stdout if r.returncode == 0 else None
-
-
-def load_token(secret, state):
-    """The refreshed token if it belongs to the current secret, else the secret."""
-    if TOKEN_FILE.exists():
-        raw = openssl(['-d'], TOKEN_FILE.read_bytes(), secret)
-        if raw and raw.startswith(b'tok:'):
-            token = raw[4:].decode()
-            print(f'::add-mask::{token}')
-            return token
-        state.pop('token_refreshed', None)  # the secret was replaced
-    return secret
-
-
-def refresh(secret, token, state, now):
-    last = state.get('token_refreshed')
-    if last and now - datetime.fromisoformat(last) < timedelta(days=7):
-        return token
-    try:
-        new = call('GET', 'refresh_access_token', token,
-                   grant_type='ig_refresh_token', access_token=token)['access_token']
-    except (ApiError, KeyError) as e:
-        # Normal for a token younger than 24 hours. Tried again on the next run.
-        print(f'::warning::Token not refreshed: {e}')
-        return token
-    print(f'::add-mask::{new}')
-    enc = openssl(['-salt'], b'tok:' + new.encode(), secret)
-    if enc:
-        TOKEN_FILE.write_bytes(enc)
-        state['token_refreshed'] = now.isoformat(timespec='seconds')
-        save(state, 'Refresh token')
-    return new
+def account(token):
+    found = call('GET', f'{VERSION}/me/assigned_instagram_accounts', token,
+                 fields='id,username').get('data', [])
+    for a in found:
+        if a.get('username') == USERNAME:
+            return a['id']
+    raise ApiError(f'@{USERNAME} is not connected to this token')
 
 
 def git(*args):
@@ -141,7 +111,7 @@ def publish(story, token, state, now):
     rec.update(status='claimed', tries=rec['tries'] + 1, claimed=now.isoformat(timespec='seconds'))
     save(state, f"Claim {story['id']}")
     try:
-        user = call('GET', f'{VERSION}/me', token, fields='user_id')['user_id']
+        user = account(token)
         box = call('POST', f'{VERSION}/{user}/media', token,
                    media_type='STORIES', image_url=image_url(story['file']))['id']
         for _ in range(24):
@@ -169,23 +139,21 @@ def publish(story, token, state, now):
 
 def main():
     mode = sys.argv[1]
-    secret = os.environ.get('IG_TOKEN', '').strip()
-    if not secret:
+    token = os.environ.get('IG_TOKEN', '').strip()
+    if not token:
         if mode == 'check':
             sys.exit('::error::IG_TOKEN secret is missing.')
         print('IG_TOKEN secret is not set yet, nothing to do.')
         return
-    now = datetime.now(timezone.utc)
-    state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
-    token = load_token(secret, state)
     if mode == 'check':
         try:
-            me = call('GET', f'{VERSION}/me', token, fields='username,account_type')
+            account(token)
         except ApiError as e:
             sys.exit(f'::error::{e}')
-        print(f"::notice::Connected: @{me.get('username')} ({me.get('account_type')})")
+        print(f'::notice::Connected: @{USERNAME}')
         return
-    token = refresh(secret, token, state, now)
+    now = datetime.now(timezone.utc)
+    state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     story = pick(json.loads(QUEUE.read_text(encoding='utf-8')), state.get('items', {}), now)
     if story:
         publish(story, token, state, now)
