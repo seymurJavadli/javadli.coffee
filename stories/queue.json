@@ -1,92 +1,20 @@
 [
-  {
-    "id": "agacdan-fincana-1",
-    "at": "2026-12-26T13:05",
-    "file": "agacdan-fincana-1.jpg",
-    "approved": true
-  },
-  {
-    "id": "agacdan-fincana-2",
-    "at": "2026-12-26T13:05",
-    "file": "agacdan-fincana-2.jpg",
-    "approved": true
-  },
-  {
-    "id": "agacdan-fincana-3",
-    "at": "2026-12-26T13:05",
-    "file": "agacdan-fincana-3.jpg",
-    "approved": true
-  },
-  {
-    "id": "agacdan-fincana-4",
-    "at": "2026-12-26T13:05",
-    "file": "agacdan-fincana-4.jpg",
-    "approved": true
-  },
-  {
-    "id": "agacdan-fincana-5",
-    "at": "2026-12-26T13:05",
-    "file": "agacdan-fincana-5.jpg",
-    "approved": true
-  },
-  {
-    "id": "agacdan-fincana-6",
-    "at": "2026-12-26T13:05",
-    "file": "agacdan-fincana-6.jpg",
-    "approved": true
-  },
-  {
-    "id": "agacdan-fincana-7",
-    "at": "2026-12-26T13:05",
-    "file": "agacdan-fincana-7.jpg",
-    "approved": true
-  },
-  {
-    "id": "qehve-nedir-1",
-    "at": "2026-12-25T18:15",
-    "file": "qehve-nedir-1v2.jpg",
-    "approved": true
-  },
-  {
-    "id": "qehve-nedir-2",
-    "at": "2026-12-25T18:15",
-    "file": "qehve-nedir-2.jpg",
-    "approved": true
-  },
-  {
-    "id": "qehve-nedir-3",
-    "at": "2026-12-25T18:15",
-    "file": "qehve-nedir-3.jpg",
-    "approved": true
-  },
-  {
-    "id": "qehve-nedir-4",
-    "at": "2026-12-25T18:15",
-    "file": "qehve-nedir-4.jpg",
-    "approved": true
-  },
-  {
-    "id": "qehve-novleri-1",
-    "at": "2026-12-28T18:15",
-    "file": "qehve-novleri-1.jpg",
-    "approved": true
-  },
-  {
-    "id": "qehve-novleri-2",
-    "at": "2026-12-28T18:15",
-    "file": "qehve-novleri-2.jpg",
-    "approved": true
-  },
-  {
-    "id": "qehve-novleri-3",
-    "at": "2026-12-28T18:15",
-    "file": "qehve-novleri-3.jpg",
-    "approved": true
-  },
-  {
-    "id": "qehve-novleri-4",
-    "at": "2026-12-28T18:15",
-    "file": "qehve-novleri-4.jpg",
-    "approved": true
-  }
+  {"id": "agacdan-fincana-1", "at": "2026-12-26T13:05", "file": "agacdan-fincana-1.jpg", "approved": true},
+  {"id": "agacdan-fincana-2", "at": "2026-12-26T13:05", "file": "agacdan-fincana-2.jpg", "approved": true},
+  {"id": "agacdan-fincana-3", "at": "2026-12-26T13:05", "file": "agacdan-fincana-3.jpg", "approved": true},
+  {"id": "agacdan-fincana-4", "at": "2026-12-26T13:05", "file": "agacdan-fincana-4.jpg", "approved": true},
+  {"id": "agacdan-fincana-5", "at": "2026-12-26T13:05", "file": "agacdan-fincana-5.jpg", "approved": true},
+  {"id": "agacdan-fincana-6", "at": "2026-12-26T13:05", "file": "agacdan-fincana-6.jpg", "approved": true},
+  {"id": "agacdan-fincana-7", "at": "2026-12-26T13:05", "file": "agacdan-fincana-7.jpg", "approved": true},
+  {"id": "qehve-nedir-1", "at": "2026-12-25T18:15", "file": "qehve-nedir-1v2.jpg", "approved": true},
+  {"id": "qehve-nedir-2", "at": "2026-12-25T18:15", "file": "qehve-nedir-2.jpg", "approved": true},
+  {"id": "qehve-nedir-3", "at": "2026-12-25T18:15", "file": "qehve-nedir-3.jpg", "approved": true},
+  {"id": "qehve-nedir-4", "at": "2026-12-25T18:15", "file": "qehve-nedir-4.jpg", "approved": true},
+  {"id": "mif-fakt-1", "at": "2026-12-27T13:00", "file": "mif-fakt-1.jpg", "approved": true},
+  {"id": "mif-fakt-2", "at": "2026-12-27T13:00", "file": "mif-fakt-2.jpg", "approved": true},
+  {"id": "mif-fakt-3", "at": "2026-12-27T13:00", "file": "mif-fakt-3.jpg", "approved": true},
+  {"id": "qehve-novleri-1", "at": "2026-12-28T18:15", "file": "qehve-novleri-1.jpg", "approved": true},
+  {"id": "qehve-novleri-2", "at": "2026-12-28T18:15", "file": "qehve-novleri-2.jpg", "approved": true},
+  {"id": "qehve-novleri-3", "at": "2026-12-28T18:15", "file": "qehve-novleri-3.jpg", "approved": true},
+  {"id": "qehve-novleri-4", "at": "2026-12-28T18:15", "file": "qehve-novleri-4.jpg", "approved": true}
 ]
