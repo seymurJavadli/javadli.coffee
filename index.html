@@ -48,6 +48,14 @@
       <figure><div><img src="./assets/hero.webp" width="608" height="644" fetchpriority="high" data-alt="hero" alt="Matunda qəhvəsinin çiçək naxışlı paketi"></div><figcaption data-text="capCentre">Matunda, Keniya</figcaption></figure>
     </div>
   </section>
+  <section id="radio" aria-labelledby="radio-title">
+    <div>
+      <p class="label" data-text="radioLabel">Canlı radio</p>
+      <h2 id="radio-title" data-text="radioTitle">Qəhvənin yanında caz.</h2>
+      <p><span data-text="radioNote">Azərbaycan cazı, YouTube-da canlı yayım:</span> <a href="https://www.youtube.com/@ShirvaniSoul" target="_blank" rel="noopener">Shirvani Soul</a></p>
+    </div>
+    <button type="button" id="listen"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="play" d="M7 4.5v15l12-7.5z"/><path class="stop" d="M6 6h12v12H6z"/></svg><span data-text="radioPlay">Dinlə</span></button>
+  </section>
   <article id="archive">
     <p class="label section-label" data-text="featured">Arxivdən</p>
     <div class="spread">
@@ -86,6 +94,10 @@
     <a class="up" href="#top" data-label="top">↑</a>
   </div>
 </footer>
+<aside id="player" data-label="radioLabel" hidden>
+  <div class="player-head"><span class="label" data-text="radioLabel">Canlı radio</span><button type="button" id="radio-close" data-label="radioStop"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="screen"></div>
+</aside>
   <script data-goatcounter="https://javadlicoffee.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
