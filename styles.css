@@ -41,7 +41,7 @@ button[aria-pressed=true],a:hover,button:hover {color:var(--accent)}
 .out {width:fit-content;gap:.4em}
 .out::after {content:'';width:1em;height:1em;background:currentColor;clip-path:polygon(16% 77%,73% 20%,23% 20%,23% 10%,90% 10%,90% 77%,80% 77%,80% 27%,23% 84%);transition:transform .35s var(--ease)}
 .out:hover::after {transform:translate(2px,-2px)}
-.hero {display:grid;align-items:center;padding:var(--space) 0;gap:2.2rem}
+.hero {position:relative;display:grid;align-items:center;padding:calc(var(--space) + 1rem) 0 var(--space);gap:2.2rem}
 .label {font:600 .8125rem/1.4 var(--display);letter-spacing:.135em;text-transform:uppercase;color:var(--accent)}
 .intro .label {flex-direction:column;align-items:flex-start;gap:.25rem;letter-spacing:.1em}
 .label i {display:none;height:1px;width:clamp(1rem,2vw,2rem);background:currentColor}
@@ -87,6 +87,18 @@ article h2 {margin-block:.6em .35em}
 .rating span:first-child {color:var(--accent);font-size:1.65rem}
 .rating .label {color:var(--muted);margin-left:.6rem}
 .rating-note {max-width:36em;margin-top:.7rem;color:var(--muted);font-size:.875rem;font-style:italic;line-height:1.5;text-wrap:pretty}
+/* Canlı radio: başlıq xəttinin altında bir sətir, basanda küncdə pleyer (YouTube-un icazə verdiyi ən kiçik ölçü: 200 × 200) */
+.radio {position:absolute;top:.1rem;right:0;display:flex;align-items:center;gap:.45rem;white-space:nowrap;color:var(--muted);font-size:clamp(.64rem,2.95vw,.8125rem)}
+.radio i {font-style:normal}
+.radio a {display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.3em}
+#listen {gap:.4rem;font:600 1em/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+#listen .stop,.radio-on #listen .play {display:none}
+.radio-on #listen .stop {display:inline}
+#player {position:fixed;z-index:4;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);border:var(--rule)}
+#player[hidden] {display:none}
+.player-head {display:flex;align-items:center;justify-content:space-between;padding-left:.75rem;font-size:.8rem}
+#screen iframe {display:block;width:200px;height:200px;border:0}
+.radio-on footer {padding-bottom:calc(18rem + env(safe-area-inset-bottom))}
 .shared {border-top:var(--rule);padding:var(--space) 0}
 /* Karusel: mobildə barmaqla, desktopda siçanla və oxlarla sürüşür */
 .shared-head {display:flex;align-items:center;justify-content:space-between;gap:1rem}
