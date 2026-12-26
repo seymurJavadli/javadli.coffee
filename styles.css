@@ -94,7 +94,7 @@ article h2 {margin-block:.6em .35em}
 #listen {gap:.4rem;font:600 1em/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 #listen .stop,.radio-on #listen .play {display:none}
 .radio-on #listen .stop {display:inline}
-#player {position:fixed;z-index:4;left:max(1rem,env(safe-area-inset-left));bottom:calc(1rem + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);border:var(--rule)}
+#player {position:fixed;z-index:4;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);border:var(--rule)}
 #player[hidden] {display:none}
 .player-head {display:flex;align-items:center;justify-content:space-between;padding-left:.75rem;font-size:.8rem}
 #screen iframe {display:block;width:200px;height:200px;border:0}
