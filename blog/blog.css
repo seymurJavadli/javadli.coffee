@@ -1,0 +1,79 @@
+/* Blog səhifələri. Rənglər və xətlər Storylərdəki kimidir, başlıq və altlıq styles.css-dən gəlir. */
+@font-face{font-family:'Source Serif';src:url(../assets/fonts/SourceSerif.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Source Serif';src:url(../assets/fonts/SourceSerif-Italic.woff2) format('woff2');font-style:italic;font-display:swap}
+.bl {--accent:#A46136;--serif:'Source Serif',Georgia,serif;color:var(--ink);font:400 clamp(1.1rem,1.35vw,1.25rem)/1.58 var(--serif)}
+/* Hər mətn iki dildə yazılıb, seçilməyəni gizlənir */
+html[lang=az] :is(.bl,.site-nav) [lang|=en],html[lang|=en] :is(.bl,.site-nav) [lang=az] {display:none}
+.bl section {border-top:var(--rule);padding:clamp(2.75rem,5vw,4.5rem) 0;display:grid;gap:2rem;align-items:start}
+.bl section:first-child {border:0}
+.bl p {max-width:35em;text-wrap:pretty}
+.bl p+p {margin-top:.8em}
+.bl h1,.bl h2,.bl h3 {margin-left:0;letter-spacing:-.015em}
+.bl h1 {margin-block:.3em .35em;font-size:clamp(3.1rem,8vw,6rem);line-height:.95}
+.bl h1 b {display:block;font-weight:300;color:var(--accent);font-size:1.7em;line-height:.95;margin-left:-.03em}
+.bl h2 {font-size:clamp(2.1rem,3.8vw,3.4rem);line-height:1.08;margin-bottom:.55em}
+.bl h3 {margin:0 0 .2em;color:var(--ink);font:300 1.9rem/1.1 var(--display)}
+.bl svg {display:block;width:100%;height:auto}
+.bl .fig {width:100%;max-width:36rem;justify-self:center;display:grid;gap:1.75rem}
+.bl .cap,.bl .src {color:var(--muted);font-size:.9rem;font-style:italic}
+.bl .nb {white-space:nowrap}
+.bl .back a {display:inline-flex;gap:.5em;align-items:center;min-height:44px;font:600 .9rem/1 var(--display);letter-spacing:.05em;color:var(--accent)}
+.bl .hero-art {max-width:34rem;justify-self:center}
+.bl text {fill:var(--ink)}
+.bl .t {font:17px var(--serif)}
+.bl .s {font:15px var(--serif)}
+.bl .big {font:300 24px var(--display)}
+.bl .n {font:300 38px var(--display)}
+.bl .m {font:300 25px var(--display)}
+.bl .map text {paint-order:stroke;stroke:#F8F5EF;stroke-width:5px;stroke-linejoin:round}
+.bl .ac {fill:var(--accent)}
+.bl .wide {display:none}
+.words {display:grid;grid-template-columns:1fr 1fr;gap:1.75rem 0;margin:0;padding:0;list-style:none}
+.words li {position:relative;padding-top:.8rem;border-top:2px solid var(--ink)}
+.words li::before {content:'';position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.words b {display:block;font:300 clamp(1.8rem,4.6vw,3.6rem)/1.15 var(--display)}
+.duo {display:grid}
+.bag {gap:1.75rem}
+.proc {display:grid;gap:1.75rem;margin:0;padding:0;list-style:none}
+.proc li {display:grid;grid-template-columns:7rem 1fr;gap:1.1rem;align-items:center}
+.ask {font:300 clamp(1.9rem,3.8vw,3.2rem)/1.15 var(--display);color:var(--accent);text-wrap:balance}
+.bl .last .ask {max-width:20em}
+.bl .last {justify-items:start}
+.bl .src {margin-top:1.5rem;max-width:none;overflow-wrap:anywhere}
+.bl .src a {text-decoration:underline;text-underline-offset:.2em}
+.bl .link {margin:0}
+.bl .sr {position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+/* Kartlar: hər sırada iki, üç yazıdan sonra geniş ekranda dörd. Tək kart telefonda tam en tutur. */
+.cards {display:grid;grid-template-columns:1fr 1fr;gap:2rem 1rem;margin:0;padding:clamp(2rem,4vw,3.5rem) 0 clamp(3.5rem,7vw,6rem);list-style:none}
+.cards li:only-child {grid-column:1/-1}
+.cards li {position:relative;display:flex;flex-direction:column;align-items:flex-start}
+/* Kartın forması qəhvə paketidir: bükülmüş ağız, çiyinlər, düz gövdə */
+.bag-shape {position:relative;width:100%;aspect-ratio:1/1.08;margin-bottom:1.25rem;background:var(--photo);clip-path:polygon(10% 0,90% 0,90% 9%,100% 19%,100% 100%,0 100%,0 19%,10% 9%);transition:background .4s}
+.bag-shape::before {content:'';position:absolute;top:9%;left:10%;right:10%;height:1px;background:var(--ink);opacity:.45}
+.bl .bag-shape svg {position:absolute;top:18%;left:9%;width:82%;height:76%;max-width:none;transition:transform .65s var(--ease)}
+.cards li:has(a):hover svg {transform:scale(1.03)}
+.bl .cards h2 {margin-bottom:.25em;font-size:clamp(1.45rem,2.6vw,2.3rem)}
+.cards p {margin-bottom:1.1rem;color:var(--muted);font-size:.92em;line-height:1.45}
+.read {display:inline-flex;align-items:center;gap:.6em;min-height:44px;margin-top:auto;padding:.15em 1.4em 0;border:1px solid var(--accent);color:var(--accent);font:600 .95rem/1 var(--display);letter-spacing:.05em;transition:background .3s,color .3s}
+a.read::after {content:'';position:absolute;inset:0}
+.cards li:hover a.read {background:var(--accent);color:var(--paper)}
+nav a[aria-current] {color:var(--accent)}
+@media(min-width:760px) {
+  .bl section:not(.one),.duo {display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2.5rem,6vw,6rem)}
+  .bl .post-hero {align-items:center;padding-top:2rem}
+  .cards {gap:3rem 2rem}
+  .cards li:only-child {grid-column:auto}
+  .bag-shape {aspect-ratio:1/.98}
+  .flip .fig {order:-1}
+  .bl .mid {align-self:center}
+  .bag {align-items:center}
+  .bl .wide {display:block}
+  .bl .tall {display:none}
+  .words {grid-template-columns:repeat(4,1fr)}
+  .proc {grid-template-columns:repeat(3,1fr);gap:2.5rem}
+  .proc li {display:block}
+  .proc svg {max-width:12rem;margin:0 auto 1rem}
+}
+@media(min-width:1000px) {
+  .cards:has(li:nth-child(3)) {grid-template-columns:repeat(4,1fr)}
+}
