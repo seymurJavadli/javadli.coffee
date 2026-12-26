@@ -56,8 +56,9 @@
   },
   "agacdan-fincana-5": {
    "tries": 1,
-   "status": "claimed",
-   "claimed": "2026-12-26T09:08:23+00:00"
+   "status": "published",
+   "claimed": "2026-12-26T09:08:23+00:00",
+   "media_id": "18076383281782843"
   }
  }
 }
