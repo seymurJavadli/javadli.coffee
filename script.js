@@ -188,12 +188,11 @@ function toggleRadio(on) {
     byId('screen').append(frame);
   }
   byId('player').hidden = !on;
-  byId('listen').hidden = on;
+  document.body.classList.toggle('radio-on', on);
   byId('listen').setAttribute('aria-expanded', on);
-  byId(on ? 'radio-close' : 'listen').focus({ preventScroll: true });
 }
-byId('listen').addEventListener('click', () => toggleRadio(true));
-byId('radio-close').addEventListener('click', () => toggleRadio(false));
+byId('listen').addEventListener('click', () => toggleRadio(byId('player').hidden));
+byId('radio-close').addEventListener('click', () => { toggleRadio(false); byId('listen').focus({ preventScroll: true }); });
 
 /* Paylaşımlar karuseli: oxlar və siçanla çəkmək (barmaqla sürüşdürməni brauzer özü edir) */
 const track = byId('posts');

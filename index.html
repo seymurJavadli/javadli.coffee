@@ -36,6 +36,10 @@
 </header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="title">
+    <div class="radio">
+      <span lang="en"><a href="https://www.youtube.com/@ShirvaniSoul" target="_blank" rel="noopener">Shirvani Soul</a> (Live Azerbaijani Jazz Radio)</span><i aria-hidden="true">–</i>
+      <button type="button" id="listen" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path class="play" d="M6 3.5v17l14-8.5z"/><path class="stop" d="M5 5h14v14H5z"/></svg><span data-text="radio">Radio</span></button>
+    </div>
     <div class="intro">
       <p class="label"><span data-text="journal">Şəxsi qəhvə gündəliyi</span><i></i><span data-text="place">Bakı, Azərbaycan</span></p>
       <h1 id="title"><span data-text="bag">Bir paket.</span><span data-text="cup">Bir fincan.</span><span data-text="memory">Bir xatirə.</span></h1>
@@ -86,12 +90,9 @@
     <a class="up" href="#top" data-label="top">↑</a>
   </div>
 </footer>
-<aside id="radio" data-label="radio">
-  <button type="button" id="listen" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span data-text="radio">Radio</span></button>
-  <div id="player" hidden>
-    <div class="player-head"><a href="https://www.youtube.com/@ShirvaniSoul" target="_blank" rel="noopener">Shirvani Soul</a><button type="button" id="radio-close" data-label="radioClose"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div id="screen"></div>
-  </div>
+<aside id="player" data-label="radio" hidden>
+  <div class="player-head"><span lang="en">Shirvani Soul</span><button type="button" id="radio-close" data-label="radioClose"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="screen"></div>
 </aside>
   <script data-goatcounter="https://javadlicoffee.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
