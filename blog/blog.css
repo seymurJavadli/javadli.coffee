@@ -46,20 +46,24 @@ html[lang=az] :is(.bl,.site-nav) [lang|=en],html[lang|=en] :is(.bl,.site-nav) [l
 /* Kartlar: hər sırada iki, üç yazıdan sonra geniş ekranda dörd. Tək kart telefonda tam en tutur. */
 .cards {display:grid;grid-template-columns:1fr 1fr;gap:2rem 1rem;margin:0;padding:clamp(2rem,4vw,3.5rem) 0 clamp(3.5rem,7vw,6rem);list-style:none}
 .cards li:only-child {grid-column:1/-1}
-.cards a {display:block;color:var(--ink)}
-.card-art {display:grid;place-items:center;aspect-ratio:1;margin-bottom:1rem;padding:9%;background:var(--photo);overflow:hidden}
-.card-art svg {height:100%;transition:transform .65s var(--ease)}
-.cards a:hover svg {transform:scale(1.024)}
-.bl .cards h2 {margin-bottom:.25em;font-size:clamp(1.45rem,2.4vw,2.1rem);transition:color .3s}
-.cards a:hover h2 {color:var(--accent)}
-.cards p {color:var(--muted);font-size:.92em;line-height:1.45}
+.cards li {position:relative;display:flex;flex-direction:column;align-items:flex-start}
+/* Kartın forması qəhvə paketidir: bükülmüş ağız, çiyinlər, düz gövdə */
+.bag-shape {position:relative;width:100%;aspect-ratio:1/1.08;margin-bottom:1.25rem;background:var(--photo);clip-path:polygon(10% 0,90% 0,90% 9%,100% 19%,100% 100%,0 100%,0 19%,10% 9%);transition:background .4s}
+.bag-shape::before {content:'';position:absolute;top:9%;left:10%;right:10%;height:1px;background:var(--ink);opacity:.45}
+.bl .bag-shape svg {position:absolute;top:18%;left:9%;width:82%;height:76%;max-width:none;transition:transform .65s var(--ease)}
+.cards li:has(a):hover svg {transform:scale(1.03)}
+.bl .cards h2 {margin-bottom:.25em;font-size:clamp(1.45rem,2.6vw,2.3rem)}
+.cards p {margin-bottom:1.1rem;color:var(--muted);font-size:.92em;line-height:1.45}
+.read {display:inline-flex;align-items:center;gap:.6em;min-height:44px;margin-top:auto;padding:.15em 1.4em 0;border:1px solid var(--accent);color:var(--accent);font:600 .95rem/1 var(--display);letter-spacing:.05em;transition:background .3s,color .3s}
+a.read::after {content:'';position:absolute;inset:0}
+.cards li:hover a.read {background:var(--accent);color:var(--paper)}
 nav a[aria-current] {color:var(--accent)}
 @media(min-width:760px) {
   .bl section:not(.one),.duo {display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2.5rem,6vw,6rem)}
   .bl .post-hero {align-items:center;padding-top:2rem}
   .cards {gap:3rem 2rem}
   .cards li:only-child {grid-column:auto}
-  .card-art {aspect-ratio:4/3;padding:5%}
+  .bag-shape {aspect-ratio:1/.98}
   .flip .fig {order:-1}
   .bl .mid {align-self:center}
   .bag {align-items:center}
