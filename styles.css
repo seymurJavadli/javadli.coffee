@@ -44,7 +44,6 @@ button[aria-pressed=true],a:hover,button:hover {color:var(--accent)}
 .hero {position:relative;display:grid;align-items:center;padding:calc(var(--space) + 1rem) 0 var(--space);gap:2.2rem}
 .label {font:600 .8125rem/1.4 var(--display);letter-spacing:.135em;text-transform:uppercase;color:var(--accent)}
 .intro .label {flex-direction:column;align-items:flex-start;gap:.25rem;letter-spacing:.1em}
-.label i {display:none;height:1px;width:clamp(1rem,2vw,2rem);background:currentColor}
 .intro .label span:last-child {color:var(--muted)}
 h1,h2 {color:var(--ink);font:300 clamp(3.4rem,16.8vw,5.25rem)/1.02 var(--display);letter-spacing:-.055em;margin-left:-.045em}
 h1 {margin-block:.44em .29em}
@@ -76,8 +75,7 @@ figure:nth-child(3) img {object-position:30%}
 }
 article,#about {border-top:var(--rule);padding:var(--space) 0}
 article {padding-top:2rem}
-.section-label {gap:1rem;margin-bottom:2rem}
-.section-label::after {content:'';height:1px;width:3rem;background:currentColor}
+.section-label {margin-bottom:2rem}
 .spread {display:grid;align-items:center;gap:2rem}
 .coffee {margin-top:.3rem;color:var(--muted);font-style:italic;font-size:.9rem}
 h2 {font-size:clamp(2.25rem,4.1vw,4rem);line-height:1.09;letter-spacing:-.04em;text-wrap:balance}
@@ -148,7 +146,6 @@ footer .label,footer a:hover,footer .out::after {color:var(--light-accent)}
 }
 @media(min-width:1000px) {
   .intro .label {flex-direction:row;align-items:center;gap:1.1vw}
-  .label i {display:block}
 }
 @keyframes enter {from {opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:no-preference) {
