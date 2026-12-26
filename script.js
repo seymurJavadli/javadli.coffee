@@ -149,7 +149,6 @@ function renderPosts(code) {
 function render(code) {
   const copy = content[code];
   document.documentElement.lang = copy.lang;
-  document.title = 'Coffee Archive by Javadli — ' + copy.journal;
   document.querySelector('meta[name="description"]').content = copy.lead;
   document.querySelectorAll('[data-text]').forEach(el => el.textContent = copy[el.dataset.text]);
   document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', copy[el.dataset.label]));
