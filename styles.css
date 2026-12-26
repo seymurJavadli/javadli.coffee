@@ -87,19 +87,13 @@ article h2 {margin-block:.6em .35em}
 .rating span:first-child {color:var(--accent);font-size:1.65rem}
 .rating .label {color:var(--muted);margin-left:.6rem}
 .rating-note {max-width:36em;margin-top:.7rem;color:var(--muted);font-size:.875rem;font-style:italic;line-height:1.5;text-wrap:pretty}
-/* Canlı radio */
-#radio {display:grid;gap:1.6rem;align-items:center;border-top:var(--rule);padding:2rem 0 2.4rem}
-#radio h2 {margin-block:.35em .3em}
-#radio p a {color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.25em}
-#listen {justify-self:start;gap:.7rem;min-height:52px;padding:0 1.6rem 0 1.3rem;border:1px solid var(--accent);color:var(--accent);font:600 .875rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;transition:color .3s,background .3s}
-#listen:hover,.radio-on #listen {background:var(--accent);color:var(--paper)}
-#listen .stop,.radio-on #listen .play {display:none}
-.radio-on #listen .stop {display:inline}
-#player {position:fixed;z-index:4;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));width:min(calc(100vw - 2rem),380px);background:var(--paper);border:var(--rule);box-shadow:0 12px 28px color-mix(in srgb,var(--ink) 18%,transparent)}
-#player[hidden] {display:none}
-.player-head {display:flex;align-items:center;justify-content:space-between;padding-left:1rem;color:var(--ink)}
-#screen iframe {display:block;width:100%;height:214px;border:0}
-.radio-on footer {padding-bottom:calc(19rem + env(safe-area-inset-bottom))}
+/* Canlı radio: küncdə kiçik düymə, basanda pleyer (YouTube-un icazə verdiyi ən kiçik ölçü: 200 × 200) */
+#radio {position:fixed;z-index:4;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);border:var(--rule)}
+#radio [hidden] {display:none}
+#listen {gap:.5rem;padding:0 .95rem 0 .8rem;font:600 .75rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
+#listen svg {color:var(--accent)}
+.player-head {display:flex;align-items:center;justify-content:space-between;padding-left:.75rem;font-size:.8rem}
+#screen iframe {display:block;width:200px;height:200px;border:0}
 .shared {border-top:var(--rule);padding:var(--space) 0}
 /* Karusel: mobildə barmaqla, desktopda siçanla və oxlarla sürüşür */
 .shared-head {display:flex;align-items:center;justify-content:space-between;gap:1rem}
@@ -125,7 +119,7 @@ article h2 {margin-block:.6em .35em}
 #about p+p {margin-top:1em}
 #about>div:first-child {display:flex;flex-direction:column;align-items:start;gap:2rem}
 picture {width:11.5rem}
-footer {background:var(--ink);color:var(--paper);font-size:.88rem;padding:3rem 0 calc(3rem + env(safe-area-inset-bottom))}
+footer {background:var(--ink);color:var(--paper);font-size:.88rem;padding:3rem 0 calc(5.5rem + env(safe-area-inset-bottom))}
 footer .wrap {display:grid;grid-template-columns:1fr auto;gap:1.5rem;justify-items:start}
 footer .out {grid-column:1/-1;min-height:44px}
 footer p {color:var(--quiet)}
@@ -141,8 +135,6 @@ footer .label,footer a:hover,footer .out::after {color:var(--light-accent)}
   .intro>p:not(.label) {width:85%}
   .spread {grid-template-columns:42% 50%;justify-content:space-between;gap:0}
   picture {width:min(62%,15rem)}
-  #radio {grid-template-columns:1fr auto;padding:2.5rem 0 2.8rem}
-  #listen {justify-self:end}
   #posts {margin:2.75rem 0 0;padding:0;scroll-padding-inline:0;gap:1.5rem;cursor:grab}
   #posts li {flex-basis:22rem}
   footer .wrap {display:flex;justify-content:space-between}

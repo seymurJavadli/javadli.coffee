@@ -79,8 +79,7 @@ const content = {
     sharedTitle: 'Paylaşdıqlarım.', next: 'Növbəti rəy hazırlanır...', prevPost: 'Əvvəlki paylaşım', nextPost: 'Növbəti paylaşım',
     capLeft: 'Yirgacheffe, Efiopiya', capCentre: 'Matunda, Keniya', capRight: 'Dhilgee Wete Konga, Efiopiya',
     united: 'United Coffee Beans qəhvəsinin kraft paketi',
-    radioLabel: 'Canlı radio', radioTitle: 'Qəhvənin yanında caz.', radioNote: 'Azərbaycan cazı, YouTube-da canlı yayım:',
-    radioPlay: 'Dinlə', radioStop: 'Dayandır'
+    radio: 'Radio', radioClose: 'Radionu bağla'
   },
   en: {
     headline: featured.en.headline, note: featured.en.note, reviewAlt: featured.en.alt, lang: 'en-GB', nav: 'Main navigation', language: 'Language',
@@ -100,8 +99,7 @@ const content = {
     sharedTitle: 'Shared so far.', next: 'The next review is on its way...', prevPost: 'Previous post', nextPost: 'Next post',
     capLeft: 'Yirgacheffe, Ethiopia', capCentre: 'Matunda, Kenya', capRight: 'Dhilgee Wete Konga, Ethiopia',
     united: 'Kraft coffee bag from United Coffee Beans',
-    radioLabel: 'Live radio', radioTitle: 'Jazz to go with the coffee.', radioNote: 'Azerbaijani jazz, live on YouTube:',
-    radioPlay: 'Listen', radioStop: 'Stop'
+    radio: 'Radio', radioClose: 'Close the radio'
   }
 };
 
@@ -175,7 +173,7 @@ buttons.forEach(button => button.addEventListener('click', () => {
   try { localStorage.setItem(storageKey, code); } catch { /* Session only. */ }
 }));
 
-/* Canlı radio: YouTube yalnız “Dinlə” basılanda yüklənir.
+/* Canlı radio: YouTube yalnız “Radio” basılanda yüklənir.
    Ünvan kanala bağlıdır, kanal yayımı yenidən başlatsa da dəyişmir.
    YouTube qaydası: pleyer görünməlidir, ən azı 200 × 200 px olmalıdır, üstü örtülməməlidir. */
 const radioChannel = 'UCbWYGVUgkd1EjduTw7SskcQ';
@@ -190,13 +188,12 @@ function toggleRadio(on) {
     byId('screen').append(frame);
   }
   byId('player').hidden = !on;
-  document.body.classList.toggle('radio-on', on);
-  const text = byId('listen').querySelector('span');
-  text.dataset.text = on ? 'radioStop' : 'radioPlay';
-  text.textContent = content[document.documentElement.lang.split('-')[0]][text.dataset.text];
+  byId('listen').hidden = on;
+  byId('listen').setAttribute('aria-expanded', on);
+  byId(on ? 'radio-close' : 'listen').focus({ preventScroll: true });
 }
-byId('listen').addEventListener('click', () => toggleRadio(byId('player').hidden));
-byId('radio-close').addEventListener('click', () => { toggleRadio(false); byId('listen').focus({ preventScroll: true }); });
+byId('listen').addEventListener('click', () => toggleRadio(true));
+byId('radio-close').addEventListener('click', () => toggleRadio(false));
 
 /* Paylaşımlar karuseli: oxlar və siçanla çəkmək (barmaqla sürüşdürməni brauzer özü edir) */
 const track = byId('posts');
