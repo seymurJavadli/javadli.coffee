@@ -194,7 +194,7 @@ def main():
                         print(f'::notice::Posted {name}: {json.dumps(m)}')
                     except ApiError as e:
                         print(f'::notice::Posted {name}, not found now: {e}')
-            for q in waiting[:8]:
+            for q in waiting[:12]:
                 container(q, token)
                 print(f"::notice::Ready: {q['id']} at {q['at']}")
         except (ApiError, KeyError) as e:
