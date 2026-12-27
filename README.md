@@ -4,10 +4,11 @@ ZIP-i çıxar və coffee-archive qovluğundakı index.html faylını brauzerdə 
 
 ## Yeni paylaşım əlavə etmək
 
-Sayt Instagram-dan özü məlumat çəkmir. Yeni paylaşım üçün:
+Instagram-da paylaşılan hər post “Paylaşdıqlarım” bölməsinə özü düşür (.github/workflows/posts.yml, adətən bir neçə saata). Şəkil postun ilk slaydıdır. Instagram-da silinən post saytdan da silinir.
 
-1. Paketin fotosunu assets qovluğuna qoy.
-2. script.js faylının əvvəlində posts siyahısının ən yuxarısına yeni blok əlavə et (Baristica blokunu köçürüb dəyişmək ən asanıdır): roaster, coffee, process, score, photo, size (fotonun eni və hündürlüyü), url, sonra az və en mətnləri.
+Başlıq və bal posts/prepared.json faylından götürülür: match sətri caption-da varsa, həmin blok işlənir. Uyğun blok yoxdursa, başlıq caption-un ilk cümləsi olur, bal isə yalnız caption-da “8.6/10” kimi yazılıbsa görünür. posts/posts.js faylını əl ilə dəyişmə.
+
+script.js faylının əvvəlindəki posts siyahısı əl ilə yazılmış köhnə paylaşımlardır.
 
 Bütün paylaşımlar sırası ilə “Paylaşdıqlarım” bölməsində durur. “Arxivdən” bölməsində featured: true yazılan rəy böyük görünür, heç birində yoxdursa, ən yeni rəy görünür. Lövhədə postun ilk slaydı görünür: onu assets qovluğuna qoyub cover sətrinə yaz. url paylaşımın Instagram linkidir, boş qalanda keçid profilə aparır. Narıncı “Növbəti rəy hazırlanır.” lövhəsini gizlətmək üçün showNext dəyərini false et.
 
