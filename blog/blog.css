@@ -21,6 +21,8 @@ html[lang=az] :is(.bl,.site-nav) [lang|=en],html[lang|=en] :is(.bl,.site-nav) [l
 .bl .cap,.bl .src {color:var(--muted);font-size:.9rem;font-style:italic}
 .bl .nb {white-space:nowrap}
 .bl .back a {display:inline-flex;gap:.5em;align-items:center;min-height:44px;font:600 .9rem/1 var(--display);letter-spacing:.05em;color:var(--accent)}
+.bl .date {margin:0 0 1.4em;color:var(--muted);font-size:.9rem;line-height:1.3}
+.cards time {display:block;margin:.35em 0 .3em;color:var(--muted);font:400 .8rem/1.3 var(--serif);letter-spacing:0}
 .bl .hero-art {max-width:34rem;justify-self:center}
 .bl text {fill:var(--ink)}
 .bl .t {font:17px var(--serif)}
@@ -77,3 +79,12 @@ nav a[aria-current] {color:var(--accent)}
   .proc li {display:block}
   .proc svg {max-width:12rem;margin:0 auto 1rem}
 }
+/* "Qəhvə harada yetişir?" yazısı */
+.key {display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1rem;margin:1.25rem 0 1rem;padding:0;list-style:none;line-height:1.3}
+.key i {display:block;height:5px;margin-bottom:.6rem}
+.key b,.share b {display:block;font:300 clamp(2.2rem,4vw,3.2rem)/1.1 var(--display)}
+.bl .share {margin:-.3em 0 1.2em;color:var(--muted);font-size:1rem}
+.share b {color:var(--accent);font-size:clamp(3.4rem,6.5vw,5.4rem);line-height:1}
+.bl .cap {margin-top:1rem}
+@media(min-width:760px) {.key {grid-template-columns:repeat(4,1fr);gap:1.5rem}}
+@media(max-width:759px) {.bl .reg .t {font-size:21px}.bl .reg .big {font-size:26px}}
