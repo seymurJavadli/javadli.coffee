@@ -2,6 +2,9 @@
 @font-face{font-family:'Source Serif';src:url(../assets/fonts/SourceSerif.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Source Serif';src:url(../assets/fonts/SourceSerif-Italic.woff2) format('woff2');font-style:italic;font-display:swap}
 .bl {--accent:#A46136;--serif:'Source Serif',Georgia,serif;color:var(--ink);font:400 clamp(1.1rem,1.35vw,1.25rem)/1.58 var(--serif)}
+/* Yazı az olanda da altlıq pəncərənin dibində qalır */
+body {min-height:100vh;min-height:100svh}
+footer {position:sticky;top:100vh}
 /* Hər mətn iki dildə yazılıb, seçilməyəni gizlənir */
 html[lang=az] :is(.bl,.site-nav) [lang|=en],html[lang|=en] :is(.bl,.site-nav) [lang=az] {display:none}
 .bl section {border-top:var(--rule);padding:clamp(2.75rem,5vw,4.5rem) 0;display:grid;gap:2rem;align-items:start}
