@@ -2,6 +2,8 @@
 
 Queue: stories/queue.json on main -> [{"id","at","file","approved"}]
        "at" is Baku time, e.g. "2026-12-28T10:00". "file" is a JPEG in stories/.
+       A feed carousel has "files" (2-10 JPEGs) and "caption" instead of "file".
+       Its optional "tags" are people tagged on the first slide: [{"username","x","y"}].
 State: state.json on the stories-state branch (checked out in .state).
 
 A Story is marked "claimed" and pushed before it is published, so a crash can
@@ -110,11 +112,8 @@ def pick(queue, items, now):
     return min(due, key=lambda x: x[0])[1] if due else None
 
 
-def container(story, token):
-    """Upload a Story to Instagram without publishing it."""
-    user = account(token)
-    box = call('POST', f'{VERSION}/{user}/media', token,
-               media_type='STORIES', image_url=image_url(story['file']))['id']
+def ready(box, token):
+    """Wait until Instagram has processed an upload."""
     for _ in range(24):
         status = call('GET', f'{VERSION}/{box}', token, fields='status_code')['status_code']
         if status != 'IN_PROGRESS':
@@ -122,7 +121,24 @@ def container(story, token):
         time.sleep(POLL)
     if status != 'FINISHED':
         raise ApiError(f'container status {status}')
-    return user, box
+    return box
+
+
+def container(story, token):
+    """Upload a Story or a feed carousel to Instagram without publishing it."""
+    user = account(token)
+    media = f'{VERSION}/{user}/media'
+    if 'files' in story:
+        slides = []
+        for i, name in enumerate(story['files']):
+            tags = {'user_tags': json.dumps(story['tags'])} if i == 0 and story.get('tags') else {}
+            slides.append(ready(call('POST', media, token, is_carousel_item='true',
+                                     image_url=image_url(name), **tags)['id'], token))
+        box = call('POST', media, token, media_type='CAROUSEL', children=','.join(slides),
+                   caption=story['caption'])['id']
+    else:
+        box = call('POST', media, token, media_type='STORIES', image_url=image_url(story['file']))['id']
+    return user, ready(box, token)
 
 
 def publish(story, token, state, now):
@@ -178,7 +194,7 @@ def main():
                         print(f'::notice::Posted {name}: {json.dumps(m)}')
                     except ApiError as e:
                         print(f'::notice::Posted {name}, not found now: {e}')
-            for q in waiting[:8]:
+            for q in waiting[:12]:
                 container(q, token)
                 print(f"::notice::Ready: {q['id']} at {q['at']}")
         except (ApiError, KeyError) as e:

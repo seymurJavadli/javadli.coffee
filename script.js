@@ -3,11 +3,12 @@
 const profile = 'https://www.instagram.com/coffeearchive.by.j/';
 
 /* PAYLAŞIMLAR. Ən yenisi yuxarıda.
-   Yeni rəy üçün bir blok əlavə et, sırası ilə “Paylaşdıqlarım” bölməsində durur.
+   Yeni Instagram paylaşımları özü gəlir: posts/posts.js. Aşağıdakılar əl ilə yazılıb.
    “Arxivdən” bölməsində featured: true yazılan rəy böyük görünür. Heç birində yoxdursa, ən yeni rəy görünür.
    size: photo faylının eni və hündürlüyü. cover: Instagram postunun ilk slaydı (4:5), lövhədə görünür.
    Rəy olmayan paylaşımda roaster, coffee, process, score və note yazılmır. */
 const posts = [
+  ...(window.instagramPosts || []),
   {
     roaster: 'MAME Coffee',
     coffee: 'Kenya, Kamundu AA',
@@ -58,7 +59,7 @@ const posts = [
 ];
 const showNext = true; // sondakı “Növbəti rəy” lövhəsi; gizlətmək üçün false
 
-const featured = posts.find(post => post.featured) || posts.find(post => post.score);
+const featured = posts.find(post => post.featured) || posts.find(post => post.photo && post.score);
 
 const content = {
   az: {
