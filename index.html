@@ -17,9 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="./assets/logo-white.png" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="./assets/logo.png" media="(prefers-color-scheme: light)">
-  <link rel="stylesheet" href="./styles.css?v=20261228">
+  <link rel="stylesheet" href="./styles.css?v=20261228b">
   <script defer src="./posts/posts.js"></script>
-  <script defer src="./script.js?v=20261228"></script>
+  <script defer src="./script.js?v=20261228b"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-text="skip">Məzmuna keç</a>
@@ -40,7 +40,8 @@
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="title">
     <div class="radio">
-      <span lang="en"><a href="https://www.youtube.com/channel/UCbWYGVUgkd1EjduTw7SskcQ/live" target="_blank" rel="noopener">Shirvani Soul</a> (Live Azerbaijani Jazz Radio)</span>
+      <span lang="en"><a href="https://www.youtube.com/@ShirvaniSoul" target="_blank" rel="noopener">Shirvani Soul</a> (Live Azerbaijani Jazz Radio)</span><i aria-hidden="true">–</i>
+      <button type="button" id="listen" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path class="play" d="M6 3.5v17l14-8.5z"/><path class="stop" d="M5 5h14v14H5z"/></svg><span data-text="radio">Radio</span></button>
     </div>
     <div class="intro">
       <p class="label"><span data-text="journal">Şəxsi qəhvə gündəliyi</span><span data-text="place">Bakı, Azərbaycan</span></p>
@@ -92,7 +93,7 @@
     <a class="up" href="#top" data-label="top">↑</a>
   </div>
 </footer>
-<aside id="player" data-label="radio">
+<aside id="player" data-label="radio" hidden>
   <div class="wrap">
     <a class="live" href="https://www.youtube.com/channel/UCbWYGVUgkd1EjduTw7SskcQ/live" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="names" lang="en"><strong>Shirvani Soul</strong><span>Azerbaijani Jazz Radio</span></span></a>
     <button type="button" id="radio-close" data-label="radioClose"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>

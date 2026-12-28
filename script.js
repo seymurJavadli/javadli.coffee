@@ -173,14 +173,15 @@ buttons.forEach(button => button.addEventListener('click', () => {
   try { localStorage.setItem(storageKey, code); } catch { /* Session only. */ }
 }));
 
-/* Canlı radio: altdakı zolaq Shirvani Soul kanalının canlı yayımını YouTube-da açır.
-   Ünvan kanala bağlıdır, yayım yenidən başlasa da dəyişmir. Bağlanan zolaq həmin ziyarətdə geri qayıtmır. */
-const hideRadio = () => byId('player')?.remove();
-try { if (sessionStorage.getItem('coffee-archive.radio') === 'off') hideRadio(); } catch { /* Zolaq qalır. */ }
-byId('radio-close')?.addEventListener('click', () => {
-  hideRadio();
-  try { sessionStorage.setItem('coffee-archive.radio', 'off'); } catch { /* Yalnız bu səhifədə bağlanır. */ }
-});
+/* Canlı radio: “Radio” altdakı nazik zolağı açır və bağlayır.
+   Zolaq Shirvani Soul kanalının canlı yayımını YouTube-da açır. Ünvan kanala bağlıdır, yayım yenidən başlasa da dəyişmir. */
+function toggleRadio(on) {
+  byId('player').hidden = !on;
+  document.body.classList.toggle('radio-on', on);
+  byId('listen').setAttribute('aria-expanded', on);
+}
+byId('listen').addEventListener('click', () => toggleRadio(byId('player').hidden));
+byId('radio-close').addEventListener('click', () => { toggleRadio(false); byId('listen').focus({ preventScroll: true }); });
 
 /* Paylaşımlar karuseli: oxlar və siçanla çəkmək (barmaqla sürüşdürməni brauzer özü edir) */
 const track = byId('posts');

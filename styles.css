@@ -85,10 +85,15 @@ article h2 {margin-block:.6em .35em}
 .rating span:first-child {color:var(--accent);font-size:1.65rem}
 .rating .label {color:var(--muted);margin-left:.6rem}
 .rating-note {max-width:36em;margin-top:.7rem;color:var(--muted);font-size:.875rem;font-style:italic;line-height:1.5;text-wrap:pretty}
-/* Radio: nazik zolaq, basanda canlı yayım YouTube-da açılır */
-.radio {position:absolute;top:.1rem;right:0;white-space:nowrap;color:var(--muted);font-size:clamp(.7rem,2.95vw,.8125rem)}
+/* Radio: “Radio” basılanda altda nazik zolaq yaranır, zolaq canlı yayımı YouTube-da açır */
+.radio {position:absolute;top:.1rem;right:0;display:flex;align-items:center;gap:.45rem;white-space:nowrap;color:var(--muted);font-size:clamp(.64rem,2.95vw,.8125rem)}
+.radio i {font-style:normal}
 .radio a {display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.3em}
+#listen {gap:.4rem;font:600 1em/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+#listen .stop,.radio-on #listen .play {display:none}
+.radio-on #listen .stop {display:inline}
 #player {position:fixed;z-index:4;inset:auto 0 0;padding-bottom:env(safe-area-inset-bottom);background:var(--ink);color:var(--paper);border-top:2px solid var(--accent)}
+#player[hidden] {display:none}
 #player .wrap {display:flex;align-items:center;height:48px}
 .live {flex:1;min-width:0;display:flex;align-items:center;gap:.7rem;height:100%;white-space:nowrap}
 .live>svg {flex:none;color:var(--light-accent)}
@@ -104,7 +109,7 @@ article h2 {margin-block:.6em .35em}
 .eq b:nth-child(3) {animation-duration:1.1s}
 .eq b:nth-child(4) {animation-duration:.75s}
 @keyframes eq {to {transform:scaleY(1)}}
-body:has(#player) footer {padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+.radio-on footer {padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
 @media (max-width:389px) {.eq {display:none}}
 @media (max-width:359px) {.live,.names {gap:.45rem}.names strong {font-size:.92rem}.names span {font-size:.74rem}}
 @media (prefers-reduced-motion:reduce) {.eq b {animation:none;transform:scaleY(.6)}}
