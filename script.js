@@ -173,9 +173,20 @@ buttons.forEach(button => button.addEventListener('click', () => {
   try { localStorage.setItem(storageKey, code); } catch { /* Session only. */ }
 }));
 
-/* Canlı radio: “Radio” altdakı nazik zolağı açır və bağlayır.
-   Zolaq Shirvani Soul kanalının canlı yayımını YouTube-da açır. Ünvan kanala bağlıdır, yayım yenidən başlasa da dəyişmir. */
+/* Canlı radio: YouTube yalnız “Radio” basılanda yüklənir.
+   Ünvan kanala bağlıdır, kanal yayımı yenidən başlatsa da dəyişmir.
+   YouTube qaydası: pleyer görünməlidir, ən azı 200 × 200 px olmalıdır, üstü örtülməməlidir. */
+const radioChannel = 'UCbWYGVUgkd1EjduTw7SskcQ';
 function toggleRadio(on) {
+  byId('screen').replaceChildren();
+  if (on) {
+    const frame = document.createElement('iframe');
+    frame.title = 'Shirvani Soul, YouTube';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + radioChannel + '&autoplay=1&playsinline=1';
+    byId('screen').append(frame);
+  }
   byId('player').hidden = !on;
   document.body.classList.toggle('radio-on', on);
   byId('listen').setAttribute('aria-expanded', on);
