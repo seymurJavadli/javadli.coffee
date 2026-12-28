@@ -89,6 +89,11 @@
    "status": "published",
    "claimed": "2026-12-27T09:02:09+00:00",
    "media_id": "18160157920495248"
+  },
+  "qehve-novleri-1": {
+   "tries": 1,
+   "status": "claimed",
+   "claimed": "2026-12-28T09:02:16+00:00"
   }
  }
 }
