@@ -116,8 +116,9 @@
   },
   "post-aliena-keramo": {
    "tries": 1,
-   "status": "claimed",
-   "claimed": "2026-12-28T15:01:54+00:00"
+   "status": "published",
+   "claimed": "2026-12-28T15:01:54+00:00",
+   "media_id": "18356075821251543"
   }
  }
 }
