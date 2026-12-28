@@ -173,26 +173,14 @@ buttons.forEach(button => button.addEventListener('click', () => {
   try { localStorage.setItem(storageKey, code); } catch { /* Session only. */ }
 }));
 
-/* Canlı radio: YouTube yalnız “Radio” basılanda yüklənir.
-   Ünvan kanala bağlıdır, kanal yayımı yenidən başlatsa da dəyişmir.
-   YouTube qaydası: pleyer görünməlidir, ən azı 200 × 200 px olmalıdır, üstü örtülməməlidir. */
-const radioChannel = 'UCbWYGVUgkd1EjduTw7SskcQ';
-function toggleRadio(on) {
-  byId('screen').replaceChildren();
-  if (on) {
-    const frame = document.createElement('iframe');
-    frame.title = 'Shirvani Soul, YouTube';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + radioChannel + '&autoplay=1&playsinline=1';
-    byId('screen').append(frame);
-  }
-  byId('player').hidden = !on;
-  document.body.classList.toggle('radio-on', on);
-  byId('listen').setAttribute('aria-expanded', on);
-}
-byId('listen').addEventListener('click', () => toggleRadio(byId('player').hidden));
-byId('radio-close').addEventListener('click', () => { toggleRadio(false); byId('listen').focus({ preventScroll: true }); });
+/* Canlı radio: altdakı zolaq Shirvani Soul kanalının canlı yayımını YouTube-da açır.
+   Ünvan kanala bağlıdır, yayım yenidən başlasa da dəyişmir. Bağlanan zolaq həmin ziyarətdə geri qayıtmır. */
+const hideRadio = () => byId('player')?.remove();
+try { if (sessionStorage.getItem('coffee-archive.radio') === 'off') hideRadio(); } catch { /* Zolaq qalır. */ }
+byId('radio-close')?.addEventListener('click', () => {
+  hideRadio();
+  try { sessionStorage.setItem('coffee-archive.radio', 'off'); } catch { /* Yalnız bu səhifədə bağlanır. */ }
+});
 
 /* Paylaşımlar karuseli: oxlar və siçanla çəkmək (barmaqla sürüşdürməni brauzer özü edir) */
 const track = byId('posts');
