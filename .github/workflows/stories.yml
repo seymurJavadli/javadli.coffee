@@ -33,6 +33,7 @@ jobs:
         with:
           ref: stories-state
           path: .state
+      - run: python3 -m pip install -q pillow --break-system-packages || true # only for comparing images
       - run: python3 .github/stories/publish.py "$MODE"
         env:
           MODE: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}

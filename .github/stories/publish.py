@@ -9,10 +9,14 @@ State: state.json on the stories-state branch (checked out in .state).
 A Story is marked "claimed" and pushed before it is published, so a crash can
 lose a Story but never post it twice.
 
+Instagram once stored a half-downloaded image (29 Dec 2026, bottom 80% gray), so
+its own copy is compared with ours after publishing. A damaged Story is marked
+"broken", the rest of its series is held back, and the run fails.
+
 IG_TOKEN is a system-user token from Meta's Unified login setup. It has no
 expiry date, so nothing is refreshed here.
 """
-import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import io, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -95,6 +99,31 @@ def image_url(name):
     raise ApiError(f'{name} is not reachable as a JPEG')
 
 
+def damage(ours, theirs):
+    """Share of the picture that differs between our JPEG and Instagram's copy, 0 to 1."""
+    from PIL import Image
+    size = (54, 96)
+    a, b = (list(Image.open(io.BytesIO(d)).convert('RGB').resize(size).getdata()) for d in (ours, theirs))
+    return sum(max(abs(x - y) for x, y in zip(p, q)) > 40 for p, q in zip(a, b)) / len(a)
+
+
+def verify(media, name, token):
+    """True if Instagram's copy is whole, False if damaged, None if it could not be compared."""
+    for attempt in range(6):
+        if attempt:
+            time.sleep(POLL)
+        try:
+            url = call('GET', f'{VERSION}/{media}', token, fields='media_url').get('media_url')
+            with urllib.request.urlopen(url, timeout=60) as r:
+                share = damage(Path('stories', name).read_bytes(), r.read())
+            print(f'{name}: {share:.0%} differs from our file')
+            return share < 0.05
+        except Exception as e:  # never let the comparison itself stop publishing
+            why = type(e).__name__
+    print(f"::warning::{name}: Instagram's copy could not be compared ({why})")
+    return None
+
+
 def pick(queue, items, now):
     """Next due Story. Stories with the same "at" are a series, posted in queue order.
     If one of them keeps failing, the rest of that series is held back."""
@@ -104,7 +133,9 @@ def pick(queue, items, now):
         rec = items.get(s['id'], {})
         if s.get('approved') is not True or at in held or not timedelta(0) <= now - at < MAX_AGE:
             continue
-        if rec.get('status', 'retry') == 'retry':
+        if rec.get('status') == 'broken':
+            held.add(at)
+        elif rec.get('status', 'retry') == 'retry':
             if rec.get('tries', 0) >= MAX_TRIES:
                 held.add(at)
             else:
@@ -162,6 +193,10 @@ def publish(story, token, state, now):
     rec.update(status='published', media_id=media)
     save(state, f"Published {story['id']}")
     print(f"Published {story['id']}")
+    if 'file' in story and verify(media, story['file'], token) is False:
+        rec['status'] = 'broken'
+        save(state, f"Broken {story['id']}")
+        sys.exit(f"::error::{story['id']} was published, but Instagram's copy is damaged.")
 
 
 def main():
@@ -175,7 +210,9 @@ def main():
     if mode == 'check':
         # Rehearsal: every waiting Story is uploaded, none is published.
         state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
-        waiting = [q for q in json.loads(QUEUE.read_text(encoding='utf-8'))
+        queue = json.loads(QUEUE.read_text(encoding='utf-8'))
+        files = {q['id']: q['file'] for q in queue if 'file' in q}
+        waiting = [q for q in queue
                    if q.get('approved') is True and q['id'] not in state.get('items', {})]
         try:
             user = account(token)
@@ -192,6 +229,8 @@ def main():
                         m = call('GET', f"{VERSION}/{rec['media_id']}", token,
                                  fields='id,username,timestamp,permalink,media_product_type')
                         print(f'::notice::Posted {name}: {json.dumps(m)}')
+                        if name in files and verify(rec['media_id'], files[name], token) is False:
+                            print(f"::warning::{name}: Instagram's copy is damaged")
                     except ApiError as e:
                         print(f'::notice::Posted {name}, not found now: {e}')
             for q in waiting[:12]:
