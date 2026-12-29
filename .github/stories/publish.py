@@ -12,7 +12,7 @@ lose a Story but never post it twice.
 Instagram once stored a half-downloaded image (29 Dec 2026, bottom 80% gray), so
 its own copy is compared with ours after publishing. A damaged Story is marked
 "broken", the rest of its series is held back, and the run fails.
-Mode "replace" deletes the last published Story if it is damaged and posts it again.
+Mode "replace" posts the last Story again if it is damaged, after trying to delete it.
 
 IG_TOKEN is a system-user token from Meta's Unified login setup. It has no
 expiry date, so nothing is refreshed here.
@@ -211,15 +211,14 @@ def clear_broken(queue, state, token):
     if verify(rec['media_id'], q['file'], token) is not False:
         sys.exit(f"::error::{q['id']} is not damaged or could not be compared, nothing deleted.")
     try:
-        gone = call('DELETE', f"{VERSION}/{rec['media_id']}", token)
-    except ApiError as e:
-        sys.exit(f"::error::{q['id']} could not be deleted, nothing posted: {e}")
-    if gone.get('success') is not True:
-        sys.exit(f"::error::Deleting {q['id']} was not confirmed, nothing posted.")
-    rec.pop('media_id')
+        gone = call('DELETE', f"{VERSION}/{rec['media_id']}", token).get('success') is True
+    except ApiError as e:  # the token has no delete permission: Seymur deletes the old one by hand
+        gone = False
+        print(f'::warning::{e}')
+    print(f"::notice::Damaged {q['id']} {'deleted' if gone else 'NOT deleted, delete it in the app'}")
+    rec['damaged_media_id'] = rec.pop('media_id')
     rec['status'] = 'retry'
-    save(state, f"Deleted damaged {q['id']}")
-    print(f"Deleted damaged {q['id']}")
+    save(state, f"Replace damaged {q['id']}")
 
 
 def main():
