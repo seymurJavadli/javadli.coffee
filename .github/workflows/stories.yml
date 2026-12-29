@@ -33,7 +33,12 @@ jobs:
         with:
           ref: stories-state
           path: .state
-      - run: python3 .github/stories/publish.py "$MODE"
+      - run: pip install -q pillow --break-system-packages && python3 .github/stories/look.py
         env:
           MODE: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: look
+          path: out
+          retention-days: 1
