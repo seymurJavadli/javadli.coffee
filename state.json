@@ -122,9 +122,9 @@
   },
   "bethoven-60": {
    "tries": 1,
-   "status": "published",
+   "status": "retry",
    "claimed": "2026-12-29T14:01:57+00:00",
-   "media_id": "18028549019951275"
+   "damaged_media_id": "18028549019951275"
   }
  }
 }
