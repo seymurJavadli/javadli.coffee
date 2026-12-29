@@ -1,4 +1,4 @@
-"""Publish due, approved Instagram Stories. Usage: publish.py publish|check
+"""Publish due, approved Instagram Stories. Usage: publish.py publish|check|replace
 
 Queue: stories/queue.json on main -> [{"id","at","file","approved"}]
        "at" is Baku time, e.g. "2026-12-28T10:00". "file" is a JPEG in stories/.
@@ -12,6 +12,7 @@ lose a Story but never post it twice.
 Instagram once stored a half-downloaded image (29 Dec 2026, bottom 80% gray), so
 its own copy is compared with ours after publishing. A damaged Story is marked
 "broken", the rest of its series is held back, and the run fails.
+Mode "replace" deletes the last published Story if it is damaged and posts it again.
 
 IG_TOKEN is a system-user token from Meta's Unified login setup. It has no
 expiry date, so nothing is refreshed here.
@@ -199,6 +200,28 @@ def publish(story, token, state, now):
         sys.exit(f"::error::{story['id']} was published, but Instagram's copy is damaged.")
 
 
+def clear_broken(queue, state, token):
+    """Delete the last published Story if Instagram's copy is damaged, so it can be posted again."""
+    items = state.get('items', {})
+    done = [q for q in queue if 'file' in q and items.get(q['id'], {}).get('status') in ('published', 'broken')]
+    if not done:
+        return
+    q = max(done, key=lambda q: items[q['id']]['claimed'])
+    rec = items[q['id']]
+    if verify(rec['media_id'], q['file'], token) is not False:
+        sys.exit(f"::error::{q['id']} is not damaged or could not be compared, nothing deleted.")
+    try:
+        gone = call('DELETE', f"{VERSION}/{rec['media_id']}", token)
+    except ApiError as e:
+        sys.exit(f"::error::{q['id']} could not be deleted, nothing posted: {e}")
+    if gone.get('success') is not True:
+        sys.exit(f"::error::Deleting {q['id']} was not confirmed, nothing posted.")
+    rec.pop('media_id')
+    rec['status'] = 'retry'
+    save(state, f"Deleted damaged {q['id']}")
+    print(f"Deleted damaged {q['id']}")
+
+
 def main():
     mode = sys.argv[1]
     token = os.environ.get('IG_TOKEN', '').strip()
@@ -243,6 +266,8 @@ def main():
     now = datetime.now(timezone.utc)
     state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     queue = json.loads(QUEUE.read_text(encoding='utf-8'))
+    if mode == 'replace':
+        clear_broken(queue, state, token)
     story = pick(queue, state.get('items', {}), now)
     if not story:
         print('Nothing due.')

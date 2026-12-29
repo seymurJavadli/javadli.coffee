@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: check = rehearsal, nothing goes out. publish = post what is already due.
+        description: check = rehearsal, nothing goes out. publish = post what is already due. replace = delete the last Story if it is damaged and post it again.
         type: choice
-        options: [check, publish]
+        options: [check, publish, replace]
         default: check
 
 permissions:
