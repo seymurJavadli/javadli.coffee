@@ -1,0 +1,41 @@
+name: Trends
+
+# Measures recent posts of the coffee pages in trends/accounts.json for the morning report.
+# The result is one file on the trends-data branch, replaced every day, not part of the site.
+on:
+  schedule: # three chances before 08:40 Baku, because GitHub can delay or drop a run
+    - cron: '19 1 * * *'
+    - cron: '49 2 * * *'
+    - cron: '7 4 * * *'
+  workflow_dispatch:
+  pull_request: # rehearsal: reads Instagram, saves nothing
+    paths: ['.github/stories/trends.py', '.github/workflows/trends.yml', 'trends/**']
+
+permissions:
+  contents: write # the trends-data branch
+
+concurrency:
+  group: trends-${{ github.event_name == 'pull_request' && 'check' || 'save' }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODE: ${{ github.event_name == 'pull_request' && 'check' || 'save' }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: mkdir -p .trends && python3 .github/stories/trends.py "$MODE"
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - if: env.MODE == 'save'
+        run: |
+          cd .trends
+          git init -q -b trends-data
+          git add trends.json
+          git -c user.name=trends-bot -c user.email=trends-bot@users.noreply.github.com commit -qm 'Coffee page numbers'
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+            push -qf "https://github.com/$GITHUB_REPOSITORY.git" trends-data
+        env:
+          GH_TOKEN: ${{ github.token }}
