@@ -132,6 +132,11 @@
    "status": "published",
    "claimed": "2026-12-30T14:17:08+00:00",
    "media_id": "18183169105453078"
+  },
+  "demleme-2": {
+   "tries": 1,
+   "status": "claimed",
+   "claimed": "2026-12-30T14:17:08+00:00"
   }
  }
 }
