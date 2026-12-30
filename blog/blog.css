@@ -90,7 +90,7 @@ nav a[aria-current] {color:var(--accent)}
 .bl .cap {margin-top:1rem}
 @media(min-width:760px) {.key {grid-template-columns:repeat(4,1fr);gap:1.5rem}}
 @media(max-width:759px) {.bl .reg .t {font-size:21px}.bl .reg .big {font-size:26px}}
-/* "Qəhvəni necə dəmləyirik?" yazısı */
+/* "Qəhvə dəmləmə üsulları arasındakı fərq nədir?" yazısı */
 .bl h1.long {font-size:clamp(2.35rem,4.9vw,4rem)}
 .bl figure,.bl figure:nth-child(n) {all:unset;display:block;min-width:0}
 .bl figure+figure {margin-top:3rem}
@@ -106,6 +106,7 @@ nav a[aria-current] {color:var(--accent)}
 .str {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:0;padding:0;list-style:none;line-height:1.3}
 .str b {display:block;margin-top:.7rem;font:300 clamp(1.5rem,3.6vw,2.6rem)/1.15 var(--display);white-space:nowrap}
 .dev li {align-items:start}
+.bl .dev p>a {text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
 .caf {gap:2rem}
 .bl .last>p[lang]+p.ask {margin-top:1rem}
 .srcbox {width:100%;margin-top:2rem;padding-top:2rem;border-top:var(--rule)}
@@ -121,4 +122,5 @@ nav a[aria-current] {color:var(--accent)}
 .home figure svg {max-width:30rem}
 @media(min-width:760px) {.bl figure>.proc svg {margin-left:0}.home {grid-template-rows:auto 1fr}.home>div:nth-child(2) {grid-column:2;grid-row:1/3}.home>figure {grid-column:1;grid-row:2}.srcs {columns:2;column-gap:clamp(2.5rem,6vw,6rem)}.str {gap:clamp(2rem,6vw,6rem)}.caf {align-items:center}
   .dev {grid-template-columns:1fr 1fr;gap:3rem clamp(2.5rem,6vw,6rem)}.dev li {display:grid;grid-template-columns:8.5rem 1fr;gap:1.75rem}.dev svg {margin:0}}
+@media(min-width:760px) {.two {row-gap:3.5rem}.two>div {grid-column:2;grid-row:1;align-self:start}.two>.fig {grid-column:1;order:0}.two>:nth-child(n+3) {grid-row:2}.two>.fig:last-child {align-self:end}}
 @media(min-width:1000px) {.three {grid-template-columns:repeat(3,1fr);gap:3rem}.three li {display:block}.three svg {max-width:9rem;margin:0 0 1rem}}
