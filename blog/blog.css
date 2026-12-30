@@ -106,6 +106,7 @@ nav a[aria-current] {color:var(--accent)}
 .str {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:0;padding:0;list-style:none;line-height:1.3}
 .str b {display:block;margin-top:.7rem;font:300 clamp(1.5rem,3.6vw,2.6rem)/1.15 var(--display);white-space:nowrap}
 .dev li {align-items:start}
+.bl .dev p>a {text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
 .caf {gap:2rem}
 .bl .last>p[lang]+p.ask {margin-top:1rem}
 .srcbox {width:100%;margin-top:2rem;padding-top:2rem;border-top:var(--rule)}
