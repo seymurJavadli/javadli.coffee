@@ -13,5 +13,20 @@
       "headline": "There was one thing I wanted from Rome.",
       "alt": "Holding a box of Keramo from Aliena Coffee Roasters, next to its label and the back of the box"
     }
+  },
+  {
+    "match": "Colombo Coffee Company · Toscana Ceylon",
+    "roaster": "Colombo Coffee Company",
+    "coffee": "Sri Lanka, Toscana Ceylon",
+    "process": "Medium Roast",
+    "score": "7.4",
+    "az": {
+      "headline": "Bu dəfə Seylondan çay gəlmədi.",
+      "alt": "Əlimdə Colombo Coffee Company-nin Toscana Ceylon qəhvə paketi"
+    },
+    "en": {
+      "headline": "This time, it wasn’t tea from Ceylon.",
+      "alt": "Holding a bag of Toscana Ceylon coffee from Colombo Coffee Company"
+    }
   }
 ]
